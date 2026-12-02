@@ -42,3 +42,9 @@ RRF_K = 60        # constante de la fusion RRF (valeur standard)
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "anthropic")
 LLM_MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
 LLM_MAX_TOKENS = 4000  # longueur maximale d'une réponse, pour borner le coût
+
+# --- Agent --------------------------------------------------------------------
+DEFAULT_VERSION = VERSIONS[-1]  # version utilisée quand la question n'en cite aucune
+MAX_TOOL_ROUNDS = 2             # nombre maximal de tours d'appels d'outils par question
+MAX_ANSWER_ATTEMPTS = 2         # une réponse mal citée est réécrite une seule fois
+MAX_PASSAGES = 10               # nombre maximal de sources transmises pour la réponse
