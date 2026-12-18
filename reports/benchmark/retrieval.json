@@ -1,0 +1,1991 @@
+{
+  "date": "2026-12-18",
+  "questions": 50,
+  "ks": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "global": [
+    {
+      "group": null,
+      "mode": "hybrid",
+      "n": 50,
+      "recall@1": 0.54,
+      "recall@3": 0.86,
+      "recall@5": 0.92,
+      "recall@10": 0.98,
+      "mrr": 0.7063333333333334
+    },
+    {
+      "group": null,
+      "mode": "dense",
+      "n": 50,
+      "recall@1": 0.5,
+      "recall@3": 0.8,
+      "recall@5": 0.86,
+      "recall@10": 0.92,
+      "mrr": 0.6597142857142857
+    },
+    {
+      "group": null,
+      "mode": "bm25",
+      "n": 50,
+      "recall@1": 0.5,
+      "recall@3": 0.8,
+      "recall@5": 0.88,
+      "recall@10": 0.92,
+      "mrr": 0.6427222222222222
+    }
+  ],
+  "by_version": [
+    {
+      "group": "18.0",
+      "mode": "hybrid",
+      "n": 20,
+      "recall@1": 0.45,
+      "recall@3": 0.85,
+      "recall@5": 0.9,
+      "recall@10": 0.95,
+      "mrr": 0.6625
+    },
+    {
+      "group": "18.0",
+      "mode": "dense",
+      "n": 20,
+      "recall@1": 0.35,
+      "recall@3": 0.8,
+      "recall@5": 0.85,
+      "recall@10": 0.95,
+      "mrr": 0.5767857142857142
+    },
+    {
+      "group": "18.0",
+      "mode": "bm25",
+      "n": 20,
+      "recall@1": 0.45,
+      "recall@3": 0.75,
+      "recall@5": 0.85,
+      "recall@10": 0.9,
+      "mrr": 0.6197222222222222
+    },
+    {
+      "group": "19.0",
+      "mode": "hybrid",
+      "n": 20,
+      "recall@1": 0.65,
+      "recall@3": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 1.0,
+      "mrr": 0.745
+    },
+    {
+      "group": "19.0",
+      "mode": "dense",
+      "n": 20,
+      "recall@1": 0.65,
+      "recall@3": 0.8,
+      "recall@5": 0.9,
+      "recall@10": 0.95,
+      "mrr": 0.7558333333333334
+    },
+    {
+      "group": "19.0",
+      "mode": "bm25",
+      "n": 20,
+      "recall@1": 0.55,
+      "recall@3": 0.85,
+      "recall@5": 0.85,
+      "recall@10": 0.9,
+      "mrr": 0.6645833333333333
+    },
+    {
+      "group": "both",
+      "mode": "hybrid",
+      "n": 10,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.7166666666666667
+    },
+    {
+      "group": "both",
+      "mode": "dense",
+      "n": 10,
+      "recall@1": 0.5,
+      "recall@3": 0.8,
+      "recall@5": 0.8,
+      "recall@10": 0.8,
+      "mrr": 0.6333333333333333
+    },
+    {
+      "group": "both",
+      "mode": "bm25",
+      "n": 10,
+      "recall@1": 0.5,
+      "recall@3": 0.8,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.645
+    }
+  ],
+  "by_type": [
+    {
+      "group": "comparaison",
+      "mode": "hybrid",
+      "n": 10,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.7166666666666667
+    },
+    {
+      "group": "comparaison",
+      "mode": "dense",
+      "n": 10,
+      "recall@1": 0.5,
+      "recall@3": 0.8,
+      "recall@5": 0.8,
+      "recall@10": 0.8,
+      "mrr": 0.6333333333333333
+    },
+    {
+      "group": "comparaison",
+      "mode": "bm25",
+      "n": 10,
+      "recall@1": 0.5,
+      "recall@3": 0.8,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.645
+    },
+    {
+      "group": "depannage",
+      "mode": "hybrid",
+      "n": 10,
+      "recall@1": 0.8,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9
+    },
+    {
+      "group": "depannage",
+      "mode": "dense",
+      "n": 10,
+      "recall@1": 0.6,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.7833333333333333
+    },
+    {
+      "group": "depannage",
+      "mode": "bm25",
+      "n": 10,
+      "recall@1": 0.8,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.8833333333333333
+    },
+    {
+      "group": "recherche",
+      "mode": "hybrid",
+      "n": 30,
+      "recall@1": 0.4666666666666667,
+      "recall@3": 0.7666666666666667,
+      "recall@5": 0.8666666666666667,
+      "recall@10": 0.9666666666666667,
+      "mrr": 0.6383333333333333
+    },
+    {
+      "group": "recherche",
+      "mode": "dense",
+      "n": 30,
+      "recall@1": 0.4666666666666667,
+      "recall@3": 0.7333333333333333,
+      "recall@5": 0.8333333333333334,
+      "recall@10": 0.9333333333333333,
+      "mrr": 0.6273015873015872
+    },
+    {
+      "group": "recherche",
+      "mode": "bm25",
+      "n": 30,
+      "recall@1": 0.4,
+      "recall@3": 0.7333333333333333,
+      "recall@5": 0.8,
+      "recall@10": 0.8666666666666667,
+      "mrr": 0.5617592592592593
+    }
+  ],
+  "french_queries": [
+    {
+      "group": "anglaise",
+      "mode": "hybrid",
+      "n": 13,
+      "recall@1": 0.38461538461538464,
+      "recall@3": 0.7692307692307693,
+      "recall@5": 0.7692307692307693,
+      "recall@10": 0.9230769230769231,
+      "mrr": 0.6025641025641025
+    },
+    {
+      "group": "anglaise",
+      "mode": "dense",
+      "n": 13,
+      "recall@1": 0.46153846153846156,
+      "recall@3": 0.8461538461538461,
+      "recall@5": 0.8461538461538461,
+      "recall@10": 0.8461538461538461,
+      "mrr": 0.641025641025641
+    },
+    {
+      "group": "anglaise",
+      "mode": "bm25",
+      "n": 13,
+      "recall@1": 0.46153846153846156,
+      "recall@3": 0.6923076923076923,
+      "recall@5": 0.7692307692307693,
+      "recall@10": 0.7692307692307693,
+      "mrr": 0.5576923076923077
+    },
+    {
+      "group": "brute",
+      "mode": "hybrid",
+      "n": 13,
+      "recall@1": 0.3076923076923077,
+      "recall@3": 0.38461538461538464,
+      "recall@5": 0.5384615384615384,
+      "recall@10": 0.6153846153846154,
+      "mrr": 0.39316239316239315
+    },
+    {
+      "group": "brute",
+      "mode": "dense",
+      "n": 13,
+      "recall@1": 0.3076923076923077,
+      "recall@3": 0.46153846153846156,
+      "recall@5": 0.5384615384615384,
+      "recall@10": 0.5384615384615384,
+      "mrr": 0.391025641025641
+    },
+    {
+      "group": "brute",
+      "mode": "bm25",
+      "n": 13,
+      "recall@1": 0.07692307692307693,
+      "recall@3": 0.15384615384615385,
+      "recall@5": 0.23076923076923078,
+      "recall@10": 0.38461538461538464,
+      "mrr": 0.13855311355311356
+    }
+  ],
+  "per_question": [
+    {
+      "id": "R18-01",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-01",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-01",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R18-01",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-01",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R18-01",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-02",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-02",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 4
+    },
+    {
+      "id": "R18-02",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 5
+    },
+    {
+      "id": "R18-03",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-03",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-03",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-04",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-04",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 9
+    },
+    {
+      "id": "R18-04",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-04",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 4
+    },
+    {
+      "id": "R18-04",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-04",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-05",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-05",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-05",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-06",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R18-06",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-06",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 4
+    },
+    {
+      "id": "R18-07",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-07",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 7
+    },
+    {
+      "id": "R18-07",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-08",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R18-08",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-08",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R18-08",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-08",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R18-08",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-09",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 4
+    },
+    {
+      "id": "R18-09",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R18-09",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 9
+    },
+    {
+      "id": "R18-10",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-10",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-10",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-11",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-11",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-11",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-12",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R18-12",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 7
+    },
+    {
+      "id": "R18-12",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-13",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 6
+    },
+    {
+      "id": "R18-13",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 4
+    },
+    {
+      "id": "R18-13",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-13",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-13",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R18-13",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R18-14",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-14",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-14",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-15",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-15",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R18-15",
+      "type": "recherche",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R19-01",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-01",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-01",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R19-02",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 6
+    },
+    {
+      "id": "R19-02",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R19-02",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R19-02",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R19-02",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R19-02",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R19-03",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R19-03",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 4
+    },
+    {
+      "id": "R19-03",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R19-04",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-04",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-04",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R19-05",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 5
+    },
+    {
+      "id": "R19-05",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 6
+    },
+    {
+      "id": "R19-05",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 8
+    },
+    {
+      "id": "R19-06",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 5
+    },
+    {
+      "id": "R19-06",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R19-06",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R19-07",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-07",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "R19-07",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-07",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "R19-07",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-07",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "R19-08",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-08",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-08",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-09",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-09",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-09",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-10",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 6
+    },
+    {
+      "id": "R19-10",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-10",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "R19-11",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "R19-11",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 5
+    },
+    {
+      "id": "R19-11",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R19-12",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-12",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 2
+    },
+    {
+      "id": "R19-12",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-12",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 2
+    },
+    {
+      "id": "R19-12",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-12",
+      "type": "recherche",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": 3
+    },
+    {
+      "id": "R19-13",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-13",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-13",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-14",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-14",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-14",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-15",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "R19-15",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "R19-15",
+      "type": "recherche",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-01",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "C-01",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "C-01",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "C-01",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "dense",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "C-01",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 4
+    },
+    {
+      "id": "C-01",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "C-02",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-02",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-02",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "C-03",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "C-03",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "C-03",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "C-04",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "C-04",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 4
+    },
+    {
+      "id": "C-04",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "C-04",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 3
+    },
+    {
+      "id": "C-04",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "C-04",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": 8
+    },
+    {
+      "id": "C-05",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-05",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-05",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-06",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "C-06",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": null
+    },
+    {
+      "id": "C-06",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-07",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "C-07",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "C-07",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 5
+    },
+    {
+      "id": "C-08",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-08",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-08",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-09",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-09",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-09",
+      "type": "comparaison",
+      "lang": "en",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-10",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-10",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "C-10",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-10",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "C-10",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "C-10",
+      "type": "comparaison",
+      "lang": "fr",
+      "version": "both",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "D-01",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-01",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-01",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-02",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-02",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "D-02",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-02",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "D-02",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-02",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "D-03",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-03",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-03",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-04",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-04",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "D-04",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-05",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "D-05",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "D-05",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "D-05",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": 1
+    },
+    {
+      "id": "D-05",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "D-05",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": 5
+    },
+    {
+      "id": "D-06",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-06",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 3
+    },
+    {
+      "id": "D-06",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-07",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-07",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-07",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-08",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-08",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "D-08",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-08",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "brute",
+      "rank": null
+    },
+    {
+      "id": "D-08",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-08",
+      "type": "depannage",
+      "lang": "fr",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "brute",
+      "rank": 7
+    },
+    {
+      "id": "D-09",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-09",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-09",
+      "type": "depannage",
+      "lang": "en",
+      "version": "19.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 1
+    },
+    {
+      "id": "D-10",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "hybrid",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "D-10",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "dense",
+      "query": "anglaise",
+      "rank": 2
+    },
+    {
+      "id": "D-10",
+      "type": "depannage",
+      "lang": "en",
+      "version": "18.0",
+      "mode": "bm25",
+      "query": "anglaise",
+      "rank": 2
+    }
+  ]
+}
