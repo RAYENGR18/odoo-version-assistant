@@ -1,7 +1,9 @@
+import asyncio
 import json
 
 import pytest
 from langchain_core.documents import Document
+from langchain_core.messages import AIMessage
 
 from odoo_assistant import config
 from odoo_assistant.benchmark.dataset import (
@@ -10,8 +12,14 @@ from odoo_assistant.benchmark.dataset import (
 from odoo_assistant.benchmark.metrics import (
     combined_rank, first_hit_rank, reciprocal_rank, summarize,
 )
+from odoo_assistant.benchmark.generation import (
+    collect_answers, is_rate_limit, load_cache, with_retries,
+)
+from odoo_assistant.benchmark.judge import parse_verdict
 from odoo_assistant.benchmark.report import markdown_table
 from odoo_assistant.benchmark.retrieval import build_report, evaluate, rank_question
+from odoo_assistant.benchmark.scoring import build_report as build_generation_report
+from odoo_assistant.benchmark.scoring import citation_key, make_record, summarize_records
 
 
 def make_question(**changes) -> dict:
@@ -140,3 +148,147 @@ def test_french_questions_are_also_measured_with_the_raw_question():
 
 def test_markdown_table_rounds_numbers():
     assert markdown_table(["Mode", "MRR"], [["bm25", 0.12345]]) == "| Mode | MRR |\n|---|---|\n| bm25 | 0.123 |"
+
+
+# --- Évaluation des réponses de l'agent ---------------------------------------
+
+class RateLimitError(Exception):
+    status_code = 429
+
+
+def agent_result(steps, citations, invalid=(), messages=()):
+    """Résultat d'agent minimal, de la même forme que celui du vrai graphe."""
+    return {"answer": "Réponse [1].", "steps": steps, "citations": citations,
+            "invalid_citations": list(invalid), "messages": list(messages),
+            "attempts": 1, "passages": [{"version": "18.0", "section": "S", "url": "u", "text": "t"}]}
+
+
+ORM_URL = "https://www.odoo.com/documentation/18.0/developer/reference/backend/orm.html#computed-fields"
+
+
+def test_record_checks_tool_and_cited_reference():
+    question = parse_question(make_question())
+    citation = {"number": 1, "version": "18.0", "section": "ORM API > Computed Fields", "url": ORM_URL}
+    bad_call = AIMessage(content="", invalid_tool_calls=[
+        {"name": "search_docs", "args": "{oops", "id": "1", "error": "JSON invalide"}])
+    result = agent_result(["comprendre : ...", "agir : search_docs -> 5 sources",
+                           "agir : find_troubleshooting -> 2 sources"], [citation],
+                          messages=[bad_call])
+    record = make_record(question, result, 3.14159)
+    assert record["tools"] == ["search_docs", "find_troubleshooting"]
+    assert record["first_tool_ok"] and record["tool_called"]
+    assert record["tool_errors"] == 1
+    assert record["cites_reference"] and record["seconds"] == 3.14
+
+
+def test_citation_version_is_read_from_the_url():
+    # Pour une comparaison, la source porte "18.0 -> 19.0" ; l'URL donne la vraie version.
+    citation = {"version": "18.0 -> 19.0", "section": "External JSON-2 API",
+                "url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html"}
+    assert citation_key(citation) == ("19.0", "developer/reference/external_api", "External JSON-2 API")
+
+
+def test_parse_verdict_ignores_reasoning_and_checks_the_grid():
+    text = '<think>hmm {not json}</think>\n{"faithfulness": 5, "faithfulness_reason": "ok", ' \
+           '"correctness": 4, "correctness_reason": "un détail manque"}'
+    verdict = parse_verdict(text)
+    assert verdict["faithfulness"] == 5 and verdict["correctness"] == 4
+    with pytest.raises(ValueError):
+        parse_verdict('{"faithfulness": 9, "correctness": 1}')
+    with pytest.raises(ValueError):
+        parse_verdict("pas de JSON")
+
+
+def test_rate_limit_is_found_inside_an_exception_group():
+    assert is_rate_limit(ExceptionGroup("tâches", [ValueError("x"), RateLimitError("trop")]))
+    assert not is_rate_limit(ValueError("autre erreur"))
+
+
+def test_retries_wait_longer_after_each_rate_limit():
+    calls, waits = [], []
+
+    async def call():
+        calls.append(1)
+        if len(calls) < 3:
+            raise RateLimitError("429")
+        return "ok"
+
+    async def fake_sleep(seconds):
+        waits.append(seconds)
+
+    assert asyncio.run(with_retries(call, waits=(10, 20, 40), sleep=fake_sleep)) == "ok"
+    assert waits == [10, 20]
+
+
+def test_answers_already_in_cache_are_not_asked_again(tmp_path):
+    question = parse_question(make_question())
+    asked = []
+
+    async def ask(text):
+        asked.append(text)
+        return agent_result(["agir : search_docs -> 1 sources"], []), 1.0
+
+    async def reset():
+        pass
+
+    path = tmp_path / "cache.jsonl"
+    for _ in range(2):  # deuxième passage : tout vient du cache
+        records = load_cache(path)
+        asyncio.run(collect_answers([question], records, path, ask, reset, pause=0))
+    assert asked == ["Comment définir un champ calculé ?"]
+    assert load_cache(path)["R18-01"]["first_tool_ok"] is True
+
+
+def test_generation_report_names_the_models():
+    question = parse_question(make_question())
+    record = make_record(question, agent_result(["agir : search_docs -> 1 sources"], []), 2.0)
+    record["judge"] = {"faithfulness": 4, "correctness": 3, "model": "m"}
+    results, markdown = build_generation_report([record], [question], "groq:m", "groq:m", "2026-12-18")
+    assert results["summary"]["Total"]["faithfulness"] == 4
+    assert results["summary"]["recherche"]["first_tool_ok"] == 1
+    assert "`groq:m`" in markdown and "même modèle" in markdown
+
+
+class RejectedToolCall(Exception):
+    """Erreur renvoyée par le fournisseur quand le modèle écrit mal un appel d'outil."""
+
+
+def run_collect(tmp_path, ask, retry_failed=False, records=None):
+    async def reset():
+        pass
+    path = tmp_path / "cache.jsonl"
+    records = load_cache(path) if records is None else records
+    question = parse_question(make_question())
+    asyncio.run(collect_answers([question], records, path, ask, reset, pause=0,
+                                retry_failed=retry_failed))
+    return load_cache(path)["R18-01"]
+
+
+def test_rejected_tool_call_is_retried_and_counted(tmp_path):
+    calls = []
+
+    async def ask(text):
+        calls.append(text)
+        if len(calls) == 1:
+            raise RejectedToolCall("Error code: 400 - tool_use_failed: 'searchdocs'")
+        return agent_result(["agir : search_docs -> 1 sources"], []), 1.0
+
+    record = run_collect(tmp_path, ask)
+    assert len(calls) == 2
+    assert record["error"] is None and record["failed_runs"] == 1
+
+
+def test_question_without_answer_counts_as_a_failure(tmp_path):
+    async def always_rejected(text):
+        raise RejectedToolCall("tool_use_failed")
+
+    record = run_collect(tmp_path, always_rejected)
+    assert record["error"] and record["failed_runs"] == 3  # 1 essai + 2 nouveaux essais
+    summary = summarize_records([record])
+    assert summary["no_answer"] == 1.0 and summary["first_tool_ok"] == 0.0
+
+    async def works(text):
+        return agent_result(["agir : search_docs -> 1 sources"], []), 1.0
+
+    retried = run_collect(tmp_path, works, retry_failed=True)
+    assert retried["error"] is None
