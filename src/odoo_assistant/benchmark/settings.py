@@ -10,6 +10,9 @@ REPORTS_DIR = config.ROOT / "reports" / "benchmark"  # résultats JSON et rappor
 LANGS = ("fr", "en")
 BOTH_VERSIONS = "both"  # question qui porte sur les deux versions (comparaison)
 
+# --- Évaluation de la recherche -----------------------------------------------
+KS = (1, 3, 5, 10)  # valeurs de k pour Recall@k ; la plus grande fixe la profondeur de recherche
+
 # Type de question -> outil que l'agent devrait choisir.
 EXPECTED_TOOLS = {
     "recherche": "search_docs",
