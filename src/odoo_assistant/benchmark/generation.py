@@ -10,7 +10,11 @@ Chaque réponse est enregistrée dans reports/benchmark/cache/ dès qu'elle est
 obtenue. Une relance ne repose que les questions manquantes : rien n'est payé
 deux fois, et une interruption ne fait rien perdre. Les limites de requêtes du
 fournisseur (erreur 429) sont gérées par une pause entre les questions et par
-de nouvelles tentatives espacées.
+de nouvelles tentatives espacées. Si le quota reste épuisé (par exemple le
+quota par jour), le programme s'arrête proprement : les questions restantes ne
+sont pas comptées comme des échecs de l'agent, la relance les reposera.
+
+    python -m odoo_assistant.benchmark.generation --redo R18-06 R18-07  # reposer ces questions
 
 Résultats : reports/benchmark/generation.json et reports/benchmark/generation.md
 """
@@ -26,12 +30,11 @@ from odoo_assistant import config
 from odoo_assistant.agent.graph import Assistant
 from odoo_assistant.benchmark import settings
 from odoo_assistant.benchmark.dataset import load_questions
-from odoo_assistant.benchmark.judge import judge_answer, make_judge
+from odoo_assistant.benchmark.judge import judge_answer, make_judge, make_llm
 from odoo_assistant.benchmark.report import save
 from odoo_assistant.benchmark.scoring import (
     build_report, failed_record, make_record, summary_table,
 )
-from odoo_assistant.rag.llm import get_llm
 
 
 def cache_path(model: str) -> Path:
@@ -71,6 +74,21 @@ def is_rate_limit(error: BaseException) -> bool:
     return any_error(error, test)
 
 
+def is_daily_limit(error: BaseException) -> bool:
+    """Quota par jour épuisé : attendre quelques secondes ne sert à rien."""
+    return any_error(error, lambda e: "per day" in str(e).lower())
+
+
+def is_quota_failure(record: dict) -> bool:
+    """Question enregistrée sans réponse à cause du quota (ancienne version du programme)."""
+    error = (record.get("error") or "").lower()
+    return "429" in error or "rate limit" in error
+
+
+class QuotaExhausted(Exception):
+    """Le fournisseur refuse encore les requêtes : on s'arrête et on reprendra plus tard."""
+
+
 def is_rejected_tool_call(error: BaseException) -> bool:
     """Le fournisseur a refusé un appel d'outil mal formé (ex. nom d'outil mal écrit)."""
     return any_error(error, lambda e: "tool_use_failed" in str(e))
@@ -82,8 +100,10 @@ async def with_retries(call, on_retry=None, waits=settings.RETRY_WAITS, sleep=as
         try:
             return await call()
         except Exception as error:
-            if attempt == len(waits) or not is_rate_limit(error):
+            if not is_rate_limit(error):
                 raise
+            if attempt == len(waits) or is_daily_limit(error):
+                raise QuotaExhausted(str(error)) from error
             print(f"   limite de requêtes atteinte, nouvelle tentative dans {waits[attempt]} s")
             if on_retry:
                 await on_retry()
@@ -126,6 +146,8 @@ async def answer_one(question, ask, reset) -> dict:
             return make_record(question, result, seconds, failed_runs=rejected)
         except Exception as error:
             await reset()  # la connexion aux outils peut être rompue : on la rouvre
+            if isinstance(error, QuotaExhausted):
+                raise  # pas un échec de l'agent : la question reste à poser
             if is_rejected_tool_call(error):
                 rejected += 1
                 if rejected <= settings.TOOL_RETRIES:
@@ -135,12 +157,21 @@ async def answer_one(question, ask, reset) -> dict:
 
 
 async def collect_answers(questions, records, path, ask, reset, pause=settings.PAUSE_SECONDS,
-                          retry_failed=False):
-    """Pose les questions qui n'ont pas encore de réponse en cache."""
+                          retry_failed=False) -> bool:
+    """Pose les questions qui n'ont pas encore de réponse en cache.
+
+    Renvoie False si le quota du fournisseur a interrompu la série.
+    """
     missing = [q for q in questions if q.id not in records
                or (retry_failed and records[q.id].get("error"))]
     for number, question in enumerate(missing, start=1):
-        record = await answer_one(question, ask, reset)
+        try:
+            record = await answer_one(question, ask, reset)
+        except QuotaExhausted as error:
+            print(f"\nQuota du fournisseur épuisé{retry_hint(error)} : arrêt. "
+                  f"{len(missing) - number + 1} question(s) restent à poser ; "
+                  "relance la même commande plus tard.")
+            return False
         records[question.id] = record
         save_cache(path, records)
         if record["error"]:
@@ -149,6 +180,13 @@ async def collect_answers(questions, records, path, ask, reset, pause=settings.P
             print(f"[{number}/{len(missing)}] {question.id} : {record['seconds']:.1f} s, "
                   f"outils {record['tools']}")
         await asyncio.sleep(pause)
+    return True
+
+
+def retry_hint(error: BaseException) -> str:
+    """Délai annoncé par le fournisseur (« try again in 14m24s »), s'il est donné."""
+    found = re.search(r"try again in ([0-9hms.]+)", str(error))
+    return f" (nouvel essai possible dans {found.group(1)})" if found else ""
 
 
 async def collect_verdicts(questions, records, path, llm, pause=settings.PAUSE_SECONDS):
@@ -162,6 +200,9 @@ async def collect_verdicts(questions, records, path, llm, pause=settings.PAUSE_S
             record["judge"] = await with_retries(lambda: judge_answer(
                 llm, question.question, question.reference_answer,
                 record["passages"], record["answer"]))
+        except QuotaExhausted as error:
+            print(f"   Quota du juge épuisé{retry_hint(error)} : notation interrompue.")
+            return
         except Exception as error:
             print(f"   {question.id} : note impossible ({error})")
             continue
@@ -176,17 +217,20 @@ async def main() -> None:
     parser.add_argument("--limit", type=int, help="ne traiter que les N premières questions")
     parser.add_argument("--retry-failed", action="store_true",
                         help="reposer les questions restées sans réponse")
+    parser.add_argument("--redo", nargs="+", default=[], metavar="ID",
+                        help="reposer ces questions même si elles ont une réponse en cache")
     args = parser.parse_args()
 
     questions = load_questions()[:args.limit]
     model = f"{config.LLM_PROVIDER}:{config.LLM_MODEL}"
     judge_model = f"{config.LLM_PROVIDER}:{settings.JUDGE_MODEL}"
     path = cache_path(config.LLM_MODEL)
-    records = load_cache(path)
+    records = {k: r for k, r in load_cache(path).items()
+               if k not in args.redo and not is_quota_failure(r)}
     print(f"{len(questions)} questions, modèle {model}, juge {judge_model}")
     print(f"Déjà en cache : {sum(q.id in records for q in questions)}")
 
-    runner = AgentRunner(get_llm())
+    runner = AgentRunner(make_llm(config.LLM_MODEL))
     try:
         await collect_answers(questions, records, path, runner.ask, runner.close,
                               retry_failed=args.retry_failed)
@@ -200,6 +244,9 @@ async def main() -> None:
     results, markdown = build_report(done, questions, model, judge_model, date.today().isoformat())
     json_path, md_path = save("generation", results, markdown)
     print(f"\n{summary_table(results['summary'])}\n")
+    left = len(questions) - len(done)
+    if left:
+        print(f"Attention : {left} question(s) encore à poser, absentes de ce tableau.")
     print(f"Rapport : {md_path}\nDétail  : {json_path}")
 
 

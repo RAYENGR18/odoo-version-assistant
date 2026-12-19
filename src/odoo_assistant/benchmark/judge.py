@@ -5,6 +5,7 @@ Deux notes de 1 à 5, chacune avec une justification :
 - justesse : la réponse donne-t-elle les points de la réponse de référence ?
 """
 import json
+import os
 import re
 
 from langchain.chat_models import init_chat_model
@@ -14,7 +15,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from odoo_assistant import config
 from odoo_assistant.benchmark import settings
-from odoo_assistant.rag.llm import get_llm
+from odoo_assistant.rag.llm import API_KEY_NAMES
 
 JUDGE_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
@@ -44,12 +45,23 @@ JUDGE_PROMPT = ChatPromptTemplate.from_messages([
 SCORES = ("faithfulness", "correctness")
 
 
+def make_llm(model: str) -> BaseChatModel:
+    """Modèle du fournisseur du projet, sans nouvel essai interne.
+
+    Le client du fournisseur attend tout seul après une erreur 429, et cette
+    attente serait comptée dans le temps de réponse. Ici, c'est with_retries
+    (generation.py) qui attend, hors du chronomètre.
+    """
+    key_name = API_KEY_NAMES.get(config.LLM_PROVIDER)
+    if key_name and not os.getenv(key_name):
+        raise SystemExit(f"Clé API absente : ajoute la ligne {key_name}=... dans le fichier .env.")
+    return init_chat_model(model, model_provider=config.LLM_PROVIDER,
+                           max_tokens=config.LLM_MAX_TOKENS, max_retries=0)
+
+
 def make_judge() -> BaseChatModel:
     """Modèle juge : celui du projet, ou celui choisi dans BENCHMARK_JUDGE_MODEL."""
-    if settings.JUDGE_MODEL == config.LLM_MODEL:
-        return get_llm()  # vérifie aussi que la clé API est présente
-    return init_chat_model(settings.JUDGE_MODEL, model_provider=config.LLM_PROVIDER,
-                           max_tokens=config.LLM_MAX_TOKENS)
+    return make_llm(settings.JUDGE_MODEL)
 
 
 def format_sources(passages: list[dict]) -> str:
