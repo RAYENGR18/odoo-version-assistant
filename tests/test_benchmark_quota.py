@@ -115,3 +115,17 @@ def test_report_ignores_notes_from_another_judge(monkeypatch):
     new = {"id": "R18-02", "passages": [], "judge": {"model": "nouveau-juge", "correctness": 4}}
     assert "judge" not in for_report(old) and "passages" not in for_report(old)
     assert for_report(new)["judge"]["correctness"] == 4
+
+
+def test_unknown_judge_model_stops_the_grading_at_once(tmp_path, monkeypatch):
+    graded = []
+
+    async def judge_answer(llm, *args):
+        graded.append(1)
+        raise Exception("Error code: 404 - model_not_found")
+
+    monkeypatch.setattr("odoo_assistant.benchmark.generation.judge_answer", judge_answer)
+    questions = [make_question(q) for q in ("R18-01", "R18-02")]
+    records = {q.id: {"id": q.id, "error": None, "answer": "ok", "passages": []} for q in questions}
+    asyncio.run(collect_verdicts(questions, records, tmp_path / "c.jsonl", llm=None, pause=0))
+    assert len(graded) == 1
