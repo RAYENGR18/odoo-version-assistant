@@ -204,9 +204,11 @@ async def collect_verdicts(questions, records, path, llm, pause=settings.PAUSE_S
             print(f"   Quota du juge épuisé{retry_hint(error)} : notation interrompue.")
             return
         except Exception as error:
-            if any_error(error, lambda e: "model_not_found" in str(e)):
-                print(f"   Modèle juge introuvable : {settings.JUDGE_MODEL}. Choisis un modèle "
-                      "disponible dans BENCHMARK_JUDGE_MODEL (fichier .env).")
+            if any_error(error, lambda e: "model_not_found" in str(e)
+                         or "model_permission_blocked" in str(e)):
+                print(f"   Modèle juge introuvable ou bloqué pour ce compte : "
+                      f"{settings.JUDGE_MODEL}. Active-le chez le fournisseur ou choisis "
+                      "un autre modèle dans BENCHMARK_JUDGE_MODEL (fichier .env).")
                 return
             print(f"   {question.id} : note impossible ({error})")
             continue
