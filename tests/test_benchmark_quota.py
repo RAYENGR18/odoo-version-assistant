@@ -8,7 +8,8 @@ from odoo_assistant import config
 from odoo_assistant.benchmark import judge, settings
 from odoo_assistant.benchmark.dataset import parse_question
 from odoo_assistant.benchmark.generation import (
-    QuotaExhausted, collect_answers, collect_verdicts, is_quota_failure, load_cache, with_retries,
+    QuotaExhausted, collect_answers, collect_verdicts, for_report, is_quota_failure, load_cache,
+    with_retries,
 )
 
 DAILY = "Error code: 429 - Rate limit reached on requests per day (RPD). Please try again in 14m24s."
@@ -106,3 +107,11 @@ def test_benchmark_models_do_not_retry_on_their_own(monkeypatch):
     monkeypatch.setattr(settings, "JUDGE_MODEL", "un-modele")
     llm = judge.make_judge()
     assert llm.max_retries == 0 and llm.model_name == "un-modele"
+
+
+def test_report_ignores_notes_from_another_judge(monkeypatch):
+    monkeypatch.setattr(settings, "JUDGE_MODEL", "nouveau-juge")
+    old = {"id": "R18-01", "passages": [], "judge": {"model": "ancien-juge", "correctness": 5}}
+    new = {"id": "R18-02", "passages": [], "judge": {"model": "nouveau-juge", "correctness": 4}}
+    assert "judge" not in for_report(old) and "passages" not in for_report(old)
+    assert for_report(new)["judge"]["correctness"] == 4

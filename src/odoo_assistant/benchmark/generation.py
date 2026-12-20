@@ -212,6 +212,14 @@ async def collect_verdicts(questions, records, path, llm, pause=settings.PAUSE_S
         await asyncio.sleep(pause)
 
 
+def for_report(record: dict) -> dict:
+    """Réponse sans ses sources, et sans la note d'un autre juge que celui choisi."""
+    kept = {k: v for k, v in record.items() if k != "passages"}
+    if (kept.get("judge") or {}).get("model") != settings.JUDGE_MODEL:
+        kept.pop("judge", None)
+    return kept
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Évaluation des réponses de l'agent")
     parser.add_argument("--limit", type=int, help="ne traiter que les N premières questions")
@@ -239,8 +247,7 @@ async def main() -> None:
     print("\nNotation par le juge :")
     await collect_verdicts(questions, records, path, make_judge())
 
-    done = [{k: v for k, v in records[q.id].items() if k != "passages"}
-            for q in questions if q.id in records]
+    done = [for_report(records[q.id]) for q in questions if q.id in records]
     results, markdown = build_report(done, questions, model, judge_model, date.today().isoformat())
     json_path, md_path = save("generation", results, markdown)
     print(f"\n{summary_table(results['summary'])}\n")
