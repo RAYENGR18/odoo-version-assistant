@@ -5,9 +5,6 @@ dans la documentation, puis la qualité des réponses de l'agent complet. Les
 tableaux détaillés sont dans les fichiers voisins (`retrieval.md`,
 `generation.md`, `sections.md`), avec leurs données brutes en JSON.
 
-> **Résultats des réponses provisoires : 45 questions sur 50.** Les 5 dernières
-> (D-06 à D-10) attendent le quota du fournisseur ; la section 3 sera mise à jour.
-
 ## 1. Jeu d'évaluation
 
 `data/eval/questions.jsonl` : **50 questions**, écrites à la main et réparties ainsi.
@@ -84,12 +81,12 @@ version, choisir l'outil et citer ses sources.
 
 | Groupe | n | Bon 1er outil | Outil attendu appelé | Appel d'outil rejeté puis réessayé | Citations valides | Cite une référence | Fidélité /5 | Justesse /5 |
 |---|---|---|---|---|---|---|---|---|
-| **Total** | 45 | 0,89 | 0,91 | 0,18 | 1,00 | 0,96 | 4,53 | 4,78 |
+| **Total** | 50 | 0,90 | 0,92 | 0,16 | 1,00 | 0,96 | 4,52 | 4,78 |
 | Recherche | 30 | 1,00 | 1,00 | 0,10 | 1,00 | 1,00 | 4,50 | 4,90 |
 | Comparaison | 10 | **0,50** | 0,60 | 0,30 | 1,00 | 0,80 | 4,50 | 4,30 |
-| Dépannage | 5 | 1,00 | 1,00 | 0,40 | 1,00 | 1,00 | 4,80 | 5,00 |
+| Dépannage | 10 | 1,00 | 1,00 | 0,20 | 1,00 | 1,00 | 4,60 | 4,90 |
 
-**Temps de réponse** : médiane **4,2 s**, maximum 7,4 s (32 mesures propres, voir
+**Temps de réponse** : médiane **4,2 s**, maximum 7,4 s (37 mesures propres, voir
 les limites).
 
 ### Ce qui marche
@@ -112,7 +109,7 @@ les limites).
   sous-commande `forcedemo` manque).
 
 ### Appels d'outil rejetés
-Dans 18 % des questions, le fournisseur a refusé un appel d'outil mal écrit par
+Dans 16 % des questions, le fournisseur a refusé un appel d'outil mal écrit par
 le modèle (par exemple `searchdocs` au lieu de `search_docs`). Le benchmark
 réessaie et compte ces rejets ; le nouvel essai a toujours réussi.
 
@@ -122,8 +119,11 @@ réessaie et compte ces rejets ; le nouvel essai a toujours réussi.
   modèle évalué. `gpt-oss-120b` était prévu, mais il était bloqué sur le compte
   gratuit. Ses justifications ont été relues sur plusieurs exemples : il
   repère des affirmations précises absentes des sources (R18-01, 4/5).
+  Mais il se trompe parfois : pour **D-07**, il met 2/5 en fidélité en
+  comparant la réponse au corrigé au lieu des sources, tout en donnant 5/5 en
+  justesse. Les moyennes du juge sont donc à lire avec ses justifications.
   Les mesures automatiques (outil, citations, référence citée) ne dépendent pas
-  du juge et confirment ses notes.
+  du juge.
 - **Une seule exécution par question** : les réponses d'un modèle de langage
   varient d'une exécution à l'autre ; les écarts de quelques centièmes ne sont
   pas significatifs.
