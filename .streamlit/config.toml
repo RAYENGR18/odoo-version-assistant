@@ -1,0 +1,19 @@
+# Apparence de l'interface web (lue par « streamlit run » lancé depuis la racine du projet).
+# Couleurs reprises de l'univers visuel d'Odoo : violet #714B67 et bleu canard #017E84.
+
+[theme]
+base = "light"
+primaryColor = "#714B67"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F3F5"
+textColor = "#2B2731"
+linkColor = "#017E84"
+borderColor = "#E6DFE4"
+baseRadius = "0.5rem"
+font = "sans-serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

@@ -14,3 +14,9 @@ python-dotenv>=1.0
 
 # Outils exposés au modèle (Model Context Protocol)
 mcp>=2.0
+
+# Interface web
+streamlit>=1.40
+
+# Modèle de langage via Groq
+langchain-groq>=1.1
