@@ -92,15 +92,19 @@ class AssistantSession:
         self.thread = threading.Thread(target=self.loop.run_forever, daemon=True)
         self.thread.start()
         self._stop: asyncio.Event | None = None
+        self._start_error: BaseException | None = None
 
         # Une tâche unique ouvre la connexion MCP et la garde jusqu'à close() :
         # la bibliothèque MCP exige qu'elle soit ouverte et fermée par la même tâche.
         ready = threading.Event()
         self._holder = asyncio.run_coroutine_threadsafe(self._hold(ready), self.loop)
         if not ready.wait(START_TIMEOUT):
+            self._holder.cancel()
+            self._stop_loop()
             raise ConfigError("Le serveur MCP n'a pas démarré à temps.")
-        if self._holder.done():
-            self._holder.result()  # relève l'erreur survenue au démarrage
+        if self._start_error is not None:
+            self._stop_loop()  # libère la boucle : la page peut retenter plus tard
+            raise self._start_error  # relève l'erreur survenue au démarrage
 
     async def _hold(self, ready: threading.Event) -> None:
         """Ouvre l'agent (et donc le serveur MCP), puis attend la demande de fermeture."""
@@ -109,6 +113,11 @@ class AssistantSession:
             async with self.assistant:
                 ready.set()
                 await self._stop.wait()
+        except BaseException as error:
+            # Noté avant de débloquer le constructeur : il le lira dès son réveil.
+            if not ready.is_set():
+                self._start_error = error
+            raise
         finally:
             ready.set()  # débloque le constructeur, même si le démarrage a échoué
 
@@ -128,5 +137,11 @@ class AssistantSession:
         """Ferme la connexion au serveur MCP et arrête la boucle."""
         self.loop.call_soon_threadsafe(self._stop.set)
         self._holder.result(timeout=10)
+        self._stop_loop()
+
+    def _stop_loop(self) -> None:
+        """Arrête la boucle d'événements et son fil d'exécution, puis la ferme."""
         self.loop.call_soon_threadsafe(self.loop.stop)
         self.thread.join(timeout=5)
+        if not self.thread.is_alive():
+            self.loop.close()
