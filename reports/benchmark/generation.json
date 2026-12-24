@@ -1,0 +1,1307 @@
+{
+  "date": "2026-12-23",
+  "model": "groq:qwen/qwen3.8-27b",
+  "judge_model": "groq:openai/gpt-oss-20b",
+  "summary": {
+    "Total": {
+      "n": 50,
+      "no_answer": 0.0,
+      "first_tool_ok": 0.9,
+      "tool_called": 0.92,
+      "with_tool_errors": 0.16,
+      "citations_valid": 1.0,
+      "cites_reference": 0.96,
+      "judged": 50,
+      "faithfulness": 4.52,
+      "correctness": 4.78,
+      "seconds_median": 4.585,
+      "seconds_max": 56.62
+    },
+    "comparaison": {
+      "n": 10,
+      "no_answer": 0.0,
+      "first_tool_ok": 0.5,
+      "tool_called": 0.6,
+      "with_tool_errors": 0.3,
+      "citations_valid": 1.0,
+      "cites_reference": 0.8,
+      "judged": 10,
+      "faithfulness": 4.5,
+      "correctness": 4.3,
+      "seconds_median": 3.5949999999999998,
+      "seconds_max": 5.75
+    },
+    "depannage": {
+      "n": 10,
+      "no_answer": 0.0,
+      "first_tool_ok": 1.0,
+      "tool_called": 1.0,
+      "with_tool_errors": 0.2,
+      "citations_valid": 1.0,
+      "cites_reference": 1.0,
+      "judged": 10,
+      "faithfulness": 4.6,
+      "correctness": 4.9,
+      "seconds_median": 4.385,
+      "seconds_max": 6.71
+    },
+    "recherche": {
+      "n": 30,
+      "no_answer": 0.0,
+      "first_tool_ok": 1.0,
+      "tool_called": 1.0,
+      "with_tool_errors": 0.1,
+      "citations_valid": 1.0,
+      "cites_reference": 1.0,
+      "judged": 30,
+      "faithfulness": 4.5,
+      "correctness": 4.9,
+      "seconds_median": 6.1850000000000005,
+      "seconds_max": 56.62
+    }
+  },
+  "per_question": [
+    {
+      "id": "R18-01",
+      "error": null,
+      "answer": "Pour définir un champ calculé en Odoo 18, vous devez utiliser le paramètre `compute` pour assigner la valeur calculée au champ [1]. Voici les étapes et les détails importants :\n\n1.  **Définition du champ** :\n    Créez le champ et attribuez-lui le nom de la méthode de calcul dans le paramètre `compute` [4]. Cette méthode doit définir la valeur du champ pour chaque enregistrement dans `self` [4].\n\n    Exemple de code :\n    ```python\n    from odoo import api\n    total = fields.Float(compute='_compute_total')\n\n    @api.depends('value', 'tax')\n    def _compute_total(self):\n        for record in self:\n            record.total = record.value + record.value * record.tax\n    ```\n    [1]\n\n2.  **Gestion des dépendances** :\n    Si le calcul utilise les valeurs d'autres champs, vous devez spécifier ces dépendances en utilisant le décorateur `@api.depends` [1]. Les dépendances peuvent être des chemins pointés pour les sous-champs (par exemple, `'line_ids.value'`) [1]. L'ORM utilise ces dépendances pour déclencher le recalcul du champ chaque fois que l'une de ses dépendances est modifiée [3].\n\n3.  **Stockage des données** :\n    Par défaut, les champs calculés ne sont pas stockés dans la base de données ; ils sont calculés et retournés à la demande [1].\n    *   Pour les stocker dans la base de données et activer automatiquement la recherche, définissez `store=True` [1].\n    *   Notez que le stockage peut augmenter la charge de calcul, car chaque modification d'une dépendance entraîne le recalcul de tous les enregistrements concernés [6].\n\n4.  **Recherche sur les champs calculés** :\n    Comme les champs non stockés ne sont pas recherchables par défaut, vous pouvez activer la recherche en définissant le paramètre `search` avec le nom d'une méthode qui retourne une référence/orm/domains [1].\n\n    Exemple :\n    ```python\n    upper_name = field.Char(compute='_compute_upper', search='_search_upper')\n\n    def _search_upper(self, operator, value):\n        if operator == 'like':\n            operator = 'ilike'\n        return [('name', operator, value)]\n    ```\n    [1]\n\n5.  **Convention de nommage** :\n    Par convention, les méthodes de calcul sont privées, ce qui signifie que leur nom commence par un tiret bas (`_`) et qu'elles ne peuvent être appelées que depuis la couche métier, pas depuis la couche de présentation [5].\n\n*Ces informations s'appliquent à la version Odoo 18.0.*",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.45,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "All major statements are supported by the sources, except the claim that computed methods are private and cannot be called from the presentation layer, which is not explicitly mentioned in the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly states the required compute declaration, assignment of values, and use of @api.depends, covering the key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-02",
+      "answer": "To give users access to a new model in Odoo 18, you must define access rights by creating records in the `ir.model.access` model, typically via a CSV file named `ir.model.access.csv` [6][7].\n\nHere is the process:\n\n1.  **Create the CSV File**: Create a file named `ir.model.access.csv` in the `security` folder of your module [1][7].\n2.  **Define Access Rights**: Define the access rights in the CSV file with the following header:\n    `id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink` [6][7].\n    *   `id`: An external identifier for the record [7].\n    *   `name`: The name of the `ir.model.access` record [7].\n    *   `model_id/id`: Refers to the model the access applies to. The standard format is `model_<model_name>`, where `<model_name>` is the model's `_name` with dots (`.`) replaced by underscores (`_`) [7].\n    *   `group_id/id`: Refers to the user group that receives the access (e.g., `base.group_user` for internal users) [1][7].\n    *   `perm_read, perm_write, perm_create, perm_unlink`: Set to `1` to allow the permission or `0` to deny it [6][7].\n3.  **Register the File**: Define the `ir.model.access.csv` file in your module's `__manifest__.py` file [1].\n4.  **Restart the Server**: Restart the Odoo server to apply the changes and remove any warning messages regarding missing access rules [1][7].\n\n**Example:**\nTo give read, write, create, and unlink permissions to internal users (`base.group_user`) for a model named `test.model`, the CSV entry would look like this [7]:\n\n```csv\nid,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink\naccess_test_model,access_test_model,model_test_model,base.group_user,1,1,1,1\n```\n\n*Note: In the source examples provided, some permissions are set to `0` (e.g., unlink) depending on the specific business requirements, but you should set them to `1` if you want to grant full access [6][7].*",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.16,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "It covers the key points of defining ir.model.access in CSV, registering in the manifest, setting permissions, and restarting the server.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-03",
+      "answer": "In Odoo 18, record rules restrict user access by acting as **conditions** that must be satisfied for an operation to be allowed, and they are evaluated **record-by-record** after access rights have been checked [1].\n\nHere is how they function:\n\n*   **Default-Allow Behavior:** Record rules operate on a \"default-allow\" basis. If access rights grant access and no specific rule applies to the operation and model for the user, the access is granted [1].\n*   **Domain-Based Restriction:** A record rule is defined by a `domain_force` field, which is a Python expression (a domain) that specifies which records the access rights are limited to [6][9]. If a record passes the domain check, access is granted; otherwise, it is rejected [2].\n*   **Operation Specificity:** Rules can be applied to specific operations (`create`, `read`, `write`, `unlink`) using the `perm_{method}` fields. If an operation is not selected for a rule, that rule is not checked for that specific operation, as if the rule did not exist [6][9].\n*   **Global vs. Group Rules:**\n    *   **Global Rules:** If two global rules apply, **both** must be satisfied for access to be granted (they intersect). Adding global rules always restricts access further [7].\n    *   **Group Rules:** If two group rules apply, **either** can be satisfied for access to be granted (they unify). Adding group rules can expand access, but not beyond the bounds defined by global rules [7].\n    *   The global and group rulesets intersect, meaning the first group rule added to a global ruleset will restrict access [7].\n*   **Available Variables:** The `domain_force` expression can use specific variables such as `user` (the current user), `company_id` (the current user's selected company), `company_ids` (all companies the user has access to), and `time` [6].\n\nFor example, a rule can be created in XML to restrict access to records where the `user_id` matches the current user or is empty [2]. Another example is a global multi-company rule that restricts access to records where the `company_id` is in the user's `company_ids` [8].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 21.76,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly presents the key points and expands with accurate additional details.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-04",
+      "error": null,
+      "answer": "Pour ajouter une contrainte SQL d'unicité sur un modèle en Odoo 18, vous devez définir l'attribut `_sql_constraints` dans votre classe de modèle. Cet attribut est assigné à une liste de triplets de chaînes `(name, sql_definition, message)` [1][2].\n\nVoici les détails spécifiques :\n*   `name` : doit être un nom de contrainte SQL valide [1][2].\n*   `sql_definition` : est une expression de contrainte de table (par exemple, utilisant le mot-clé `UNIQUE`) [1][2].\n*   `message` : est le message d'erreur affiché en cas de violation [1][2].\n\nLes sources indiquent qu'il existe des exemples de noms uniques dans le codebase d'Odoo que vous pouvez consulter pour référence [1]. De plus, il est important de noter que si des données existantes violent la contrainte (par exemple, si des doublons existent déjà), le serveur ne pourra pas appliquer la contrainte et affichera une erreur ; dans ce cas, vous devrez supprimer ou corriger les données problématiques avant de définir la contrainte [1].\n\nCes informations s'appliquent spécifiquement à la version **Odoo 18.0** [1][2][3][4].",
+      "tools": [
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.85,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "One unsupported detail about handling existing duplicate data was added.",
+        "correctness": 5,
+        "correctness_reason": "All key points from the reference answer are correctly included.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-05",
+      "error": null,
+      "answer": "In Odoo 18, you add a Python constraint by defining a method decorated with `@api.constrains` that specifies the fields involved in the check [1][2]. The constraint is automatically evaluated whenever any of the specified fields are modified [1][2]. If the invariant is not satisfied, the method must raise an exception, typically a `ValidationError` from `odoo.exceptions` [1][2].\n\nHere is the syntax and a standard example:\n\n```python\nfrom odoo.exceptions import ValidationError\n\n@api.constrains('age')\ndef _check_something(self):\n    for record in self:\n        if record.age > 20:\n            raise ValidationError(\"Your record is too old: %s\" % record.age)\n    # all records passed the test, don't return anything\n```\n[1]\n\nAnother example validating a date field is shown below:\n\n```python\nfrom odoo.exceptions import ValidationError\n\n...\n\n@api.constrains('date_end')\ndef _check_date_end(self):\n    for record in self:\n        if record.date_end < fields.Date.today():\n            raise ValidationError(\"The end date cannot be set in the past\")\n    # all records passed the test, don't return anything\n```\n[2]\n\n**Important Notes:**\n*   **Performance:** SQL constraints are generally more efficient than Python constraints; if performance is a concern, SQL constraints should be preferred [2].\n*   **Floating Point Numbers:** When validating float fields, you must use the `float_compare` and `float_is_zero` methods from `odoo.tools.float_utils` to handle precision issues correctly [2].\n*   **Triggering:** Ensure the constraint is triggered every time a relevant field changes by including all involved fields in the `@api.constrains` decorator [2].",
+      "tools": [
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 6.16,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "All core statements are supported by the sources; the added performance and float notes are not cited.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly explains the method, decorator, and ValidationError usage, matching the reference.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-06",
+      "error": null,
+      "answer": "In Odoo 18, a `Many2one` field creates a simple link from one model to another, allowing you to select a single record from a list of records on another model [2][3]. Below are the methods to define this field, depending on whether you are writing Python code or using XML data files.\n\n### 1. Python Definition\nTo define a `Many2one` field in Python, you specify the target model and a string label. By convention, many-to-one fields use the `_id` suffix [3].\n\nExample linking a model to `res.partner`:\n```python\npartner_id = fields.Many2one(\"res.partner\", string=\"Partner\")\n```\nYou can access the data of the linked record directly through the field, for example:\n```python\nprint(my_test_object.partner_id.name)\n```\n[3]\n\n### 2. XML Definition (Importable Modules)\nWhen writing importable modules, you can define a `Many2one` field using an `ir.model.fields` record in XML [1].\n\nExample:\n```xml\n<odoo>\n    <!-- ...model definition from before... -->\n    <record id=\"field_real_estate_property_partner_id\" model=\"ir.model.fields\">\n        <field name=\"model_id\" ref=\"estate.model_real_estate_property\" />\n        <field name=\"name\">x_partner_id</field>\n        <field name=\"field_description\">Customer</field>\n        <field name=\"ttype\">many2one</field>\n        <field name=\"relation\">res.partner</field>\n    </record>\n</odoo>\n```\n[1]\n\n### Key Attributes\nWhen defining a `Many2one` field, you can configure the following attributes [1][4]:\n\n*   **`relation`** (or the first argument in Python): The name of the model to link to. This is required [1].\n*   **`ondelete`**: Defines the action performed when the linked record is deleted. The default is `set null` [1][4].\n*   **`domain`**: A domain filter applied to restrict which records can be selected in the relation [1].\n\n### Practical Context\nIn practice, a `Many2one` field appears as a dropdown list in form views [3]. It allows you to link records between different models (e.g., a property to a customer) or within the same model (hierarchies) [2][4].\n\n*Note: All information above applies to Odoo 18.*",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 42.76,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "Most statements are supported by the sources, but a few (e.g. the _id suffix convention and default ondelete) are not explicitly cited.",
+        "correctness": 5,
+        "correctness_reason": "It accurately explains how to declare a Many2one field and covers the key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-07",
+      "error": null,
+      "answer": "To add a field to an existing model from another module in Odoo 18, you use the **model inheritance** mechanism, specifically the \"extension\" approach where you use the `_inherit` attribute without the `_name` attribute [1][3].\n\nHere is the step-by-step process:\n\n1.  **Define the Python Class**: Create a new Python class that inherits from `models.Model`.\n2.  **Set `_inherit`**: Set the `_inherit` attribute to the technical name (external identifier) of the existing model you wish to extend. **Do not** include the `_name` attribute in this class [3][6].\n3.  **Define the Field**: Add the new field definition to the class [3][6].\n\n**Example Code:**\n\n```python\nfrom odoo import fields, models\n\nclass InheritedModel(models.Model):\n    _inherit = \"inherited.model\"\n\n    new_field = fields.Char(string=\"New Field\")\n```\n\nWhen you use `_inherit` without `_name`, the new model replaces/extends the existing one in place, allowing you to add new fields or methods to the existing model [6].\n\n**File Convention:**\nBy convention, each inherited model should be defined in its own Python file (e.g., `models/inherited_model.py`) [3].\n\n**View Extension:**\nIf you need to display this new field in the UI, you must extend the existing view using **view inheritance**. You create a new view record that references the parent view via the `inherit_id` field and uses `xpath` to insert the new field into the architecture [7].\n\n**Example View Extension:**\n\n```xml\n<record id=\"inherited_model_view_form\" model=\"ir.ui.view\">\n    <field name=\"name\">inherited.model.form.inherit.test</field>\n    <field name=\"model\">inherited.model</field>\n    <field name=\"inherit_id\" ref=\"inherited.inherited_model_view_form\"/>\n    <field name=\"arch\" type=\"xml\">\n        <!-- find field description and add the field\n             new_field after it -->\n        <xpath expr=\"//field[@name='description']\" position=\"after\">\n          <field name=\"new_field\"/>\n        </xpath>\n    </field>\n</record>\n```\n\nThis approach applies to **Odoo 18.0** [1][3][6][7].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 39.36,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "All main points are sourced; a minor detail (file convention) is not directly supported by the given sources.",
+        "correctness": 5,
+        "correctness_reason": "It correctly explains extending a model with _inherit and no _name and adding a field, matching the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-08",
+      "error": null,
+      "answer": "Pour créer un enregistrement dans un fichier de données XML en Odoo 18, vous devez utiliser l'élément `<record>` à l'intérieur de l'élément racine `<odoo>` [1][4][6].\n\nVoici les étapes et les composants principaux :\n\n1.  **Structure de base** : Le fichier XML doit avoir un élément racine `<odoo>` contenant un ou plusieurs éléments `<record>` [6].\n2.  **Attributs de l'élément `<record>`** :\n    *   `model` : Indique le nom du modèle Odoo pour l'enregistrement (par exemple, `tutorial.example`) [4].\n    *   `id` : Définit un identifiant externe (`xml_id`), qui permet de faire référence à l'enregistrement sans connaître son identifiant en base de données [4].\n3.  **Champs** : À l'intérieur de l'élément `<record>`, vous définissez les champs à l'aide de l'élément `<field>` [4].\n    *   L'attribut `name` de `<field>` correspond au nom du champ dans le modèle (par exemple, `description`) [4].\n    *   Le contenu de l'élément `<field>` est la valeur à écrire pour ce champ [4].\n\n**Exemple de code** :\n\n```xml\n<odoo>\n  <record id=\"id1\" model=\"tutorial.example\">\n    <field name=\"field_a\">valueA1</field>\n    <field name=\"field_b\">valueB1</field>\n  </record>\n</odoo>\n```\n[1][4]\n\n**Points importants :**\n*   Les fichiers de données sont exécutés séquentiellement, ce qui signifie qu'une opération ne peut se référer qu'aux résultats des opérations définies précédemment [6].\n*   Les fichiers de données doivent être déclarés dans le fichier manifeste du module, soit dans la liste `'data'` (toujours chargée), soit dans la liste `'demo'` (chargée uniquement en mode démonstration) [4].\n*   Le contenu des fichiers de données n'est chargé que lors de l'installation ou de la mise à jour du module [4].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 37.25,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the cited sources.",
+        "correctness": 5,
+        "correctness_reason": "It covers the key points of the reference answer and adds correct supplementary details.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-09",
+      "error": null,
+      "answer": "To write Python unit tests for an Odoo 18 module, follow these steps based on the official documentation:\n\n1.  **Create the Test Directory Structure**\n    Create a `tests` sub-package at the root of your module. Test modules must have names starting with `test_` [1][5]. The structure should look like this:\n    ```text\n    your_module\n    ├── ...\n    ├── tests\n    |   ├── __init__.py\n    |   ├── test_bar.py\n    |   └── test_foo.py\n    ```\n    [1][5]\n\n2.  **Import Tests in `__init__.py`**\n    You must import your test modules from `tests/__init__.py`. Test modules that are not imported here will not be run [1][5]. For example:\n    ```python\n    from . import test_foo, test_bar\n    ```\n    [1]\n    *Note: Do not import the `tests` folder in the main module's `__init__.py`* [5].\n\n3.  **Extend `TransactionCase`**\n    All tests should extend `odoo.tests.common.TransactionCase` (or `odoo.tests.TransactionCase`) [5][3]. These classes are built on top of Python’s `unittest` module [5].\n    ```python\n    from odoo.tests.common import TransactionCase\n    \n    class MyTestCase(TransactionCase):\n        def test_01(self):\n            ...\n    ```\n    [3]\n\n4.  **Use `setUpClass` and `env`**\n    Define a `setUpClass` method. Once this is set up, you have an `env` available in the class to interact with the ORM [5].\n\n5.  **Apply Tags (Optional but Recommended)**\n    You can use the `@tagged` decorator to control when tests run:\n    *   `@tagged('at_install')`: Runs immediately after the module is installed (this is the default) [3][4].\n    *   `@tagged('post_install', '-at_install')`: Runs only after all modules have been installed [1][3].\n    \n    Example of a post-install test:\n    ```python\n    from odoo.tests import tagged\n    from odoo.tests.common import TransactionCase\n\n    @tagged('post_install', '-at_install')\n    class PostInstallTestCase(TransactionCase):\n        def test_01(self):\n            ...\n    ```\n    [3]\n\n6.  **Follow Best Practices**\n    *   Tests must be independent of current database data (including demo data) [5].\n    *   Never call `cr.commit` in tests, as the framework handles rollbacks to prevent residual data [5].\n    *   Tests for bug fixes should fail before the fix and pass after [5].\n    *   Focus on business logic; trust the ORM for standard behaviors [5].\n    *   If you need to emulate Form view `onchange` behavior, use `odoo.tests.Form` [5].\n\n7.  **Run the Tests**\n    You can run tests using the `odoo-bin` command with specific flags:\n    *   Enable tests for a specific module:\n        ```bash\n        $ odoo-bin -i your_module --test-enable\n        ```\n        [4][8]\n    *   Run a specific test file:\n        ```bash\n        $ odoo-bin --test-file=addons/your_module/tests/test_foo.py\n        ```\n        [4][8]\n    *   Filter tests by tag, module, class, or method:\n        ```bash\n        $ odoo-bin --test-tags=/your_module:TestClass.test_method\n        ```\n        [4][8]\n\nThis answer applies to **Odoo 18.0** [1][2][3][4][5][6][7][8].",
+      "tools": [
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 8,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 39.07,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer covers all key points of the reference answer and adds correct additional details.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-10",
+      "error": null,
+      "answer": "To add chatter and messaging features to your model in Odoo 18, you need to perform the following steps:\n\n1.  **Inherit the `mail.thread` mixin** in your Python model definition [1].\n2.  **Add the `<chatter/>` element** to your form view XML [1][3].\n\n**Python Code Example:**\nYou must inherit from `mail.thread` to enable the basic messaging system [1].\n\n```python\nclass BusinessTrip(models.Model):\n    _name = 'business.trip'\n    _inherit = ['mail.thread']\n    _description = 'Business Trip'\n\n    name = fields.Char()\n    partner_id = fields.Many2one('res.partner', 'Responsible')\n    guest_ids = fields.Many2many('res.partner', 'Participants')\n```\n[1]\n\n**XML Form View Example:**\nThe chatter widget allows users to email colleagues and customers directly from a record [3]. You should add the `<chatter/>` element to your form view [1][3]. It supports optional attributes to control behavior:\n*   `open_attachments`: Shows the attachment section expanded by default [1].\n*   `reload_on_attachment`: Reloads the form view when attachments are added/removed [1].\n*   `reload_on_follower`: Reloads the form view when followers are updated [1].\n*   `reload_on_post`: Reloads the form view when new messages are posted [1].\n\n```xml\n<record id=\"business_trip_form\" model=\"ir.ui.view\">\n    <field name=\"name\">business.trip.form</field>\n    <field name=\"model\">business.trip</field>\n    <field name=\"arch\" type=\"xml\">\n        <form string=\"Business Trip\">\n            <!-- Your usual form view goes here\n            ...\n            Then comes chatter integration with options you might want to set -->\n            <chatter open_attachments=\"True\"/>\n        </form>\n    </field>\n</record>\n```\n[1]\n\n**Additional Features:**\n*   **Notifications:** Once integrated, users can add messages or internal notes. Messages notify all followers, while internal notes notify users in the `base.group_user` group. If configured correctly, these can be replied to via email [2].\n*   **Server-Side Posting:** You can use the `message_post` helper function to send messages programmatically. It returns the ID of the newly created `mail.message` [2].\n*   **Activities:** If you also want to track activities (like phone calls or meetings), note that they are *not* bundled with `mail.thread`. You must additionally inherit `mail.activity.mixin` [4].\n\nThese instructions apply specifically to **Odoo 18.0** [1][2][3][4].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 53.56,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer includes the key points from the reference answer and accurately describes how to add chatter and messaging features in Odoo 18.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-11",
+      "error": null,
+      "answer": "In Odoo 18, you define an HTTP route in a controller by inheriting from the `Controller` class and decorating your methods with the `@route` decorator [1].\n\n**Basic Definition:**\nTo create a new controller and define a route, you use the `odoo.http.Controller` class. The `@route` decorator takes arguments such as the URL path and authentication level (e.g., `auth='public'` or `auth='user'`) [1].\n\nExample from Odoo 18 documentation:\n```python\nclass MyController(odoo.http.Controller):\n    @route('/some_url', auth='public')\n    def handler(self):\n        return stuff()\n```\n[1]\n\n**Rendering a View:**\nIf the route needs to return a rendered view (such as for a standalone Owl application), you can use the `request.render` method within the controller method [2].\n\nExample from Odoo 18 documentation:\n```python\nfrom odoo.http import request, route, Controller\n\nclass YourController(Controller):\n    @route(\"/your_module/standalone_app\", auth=\"public\")\n    def standalone_app(self):\n        return request.render(\n            'your_module.standalone_app',\n            {\n                'session_info': request.env['ir.http'].get_frontend_session_info(),\n            }\n        )\n```\n[2]\n\n**Overriding Existing Routes:**\nTo override a method in an existing controller, you inherit from the original controller class and redefine the method. Crucially, you must re-apply the `@route` decorator to keep the method visible; otherwise, the route will be \"unpublished\" [1]. If the new decorator has no arguments, previous arguments are kept; if it has arguments, they override the previous ones [1].\n\nExample from Odoo 18 documentation:\n```python\nclass Extension(MyController):\n    @route()\n    def handler(self):\n        do_before()\n        return super(Extension, self).handler()\n```\n[1]\n\n**Website Server Actions:**\nIf the `website` module is installed, you can also define server actions that behave as controllers. These are marked as `Available on the website` and assigned a path, which is automatically prefixed with `/website/action` [4]. The `request` object is available in the local scope of these actions [4].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 39.02,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the cited sources, covering inheritance, @route decorator, rendering, overriding, and website server actions.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly states the key points from the reference answer and does not omit any essential information.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-12",
+      "error": null,
+      "answer": "In Odoo 18, you can generate the skeleton of a new module using the `scaffold` subcommand of the `odoo-bin` executable [1][2]. This process automates the creation of the basic module structure to avoid manual setup [1][2].\n\n**Command Syntax**\nThe general syntax for the command is:\n`odoo-bin scaffold <module name> <destination>` [2][3].\n\nThe arguments are defined as follows:\n*   **name (required):** The name of the module to create. This name may be mangled to generate programmatic names (e.g., directory name, model names) [2].\n*   **destination (default=current directory):** The directory in which to create the new module [2].\n*   **-t <template> (optional):** A template directory where files are passed through jinja2 and then copied to the destination directory [2].\n\n**Examples**\nDepending on your environment, you can run the command as follows:\n\n*   **On Odoo.sh:**\n    ```bash\n    odoo-bin scaffold my_module ~/src/user/\n    ```\n*   **On a local computer:**\n    ```bash\n    ./odoo-bin scaffold my_module ~/src/odoo-addons/\n    ```\n*   **Generic example:**\n    ```bash\n    $ odoo-bin scaffold my_module /addons/\n    ```\n[1][2][3]\n\n**Generated Structure**\nThe command creates a subdirectory for the module containing standard files and directories, including `__init__.py`, `__manifest__.py`, `controllers`, `demo`, `models`, `security`, and `views` [1][3].\n\n**Naming Convention Warning**\nWhen naming your module, you must only use alphanumeric characters (`a-z`, `0-9`) or underscores (`_`). This is because the module name is used for Python classes, and class names containing special characters other than underscores are not valid in Python [1].\n\nThis answer applies to **Odoo 18.0** [1][2][3][4][5].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 30.9,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "Contains one unsupported detail about naming convention not found in the sources.",
+        "correctness": 5,
+        "correctness_reason": "Provides the correct scaffold command and related details, fully answering the question.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-13",
+      "error": null,
+      "answer": "Pour déterminer le nombre de workers à configurer pour un déploiement d'Odoo 18, il faut suivre la règle de calcul recommandée dans la documentation [6].\n\nVoici la méthode de calcul et les paramètres associés :\n\n**1. Formule de calcul du nombre de workers**\nLa règle empirique (\"Rule of thumb\") est : **(#CPU * 2) + 1** [6].\n*   Les workers cron nécessitent également de la puissance CPU [6].\n*   Un worker correspond approximativement à 6 utilisateurs concurrents [6].\n\n**2. Exemple de configuration (Odoo 18.0)**\nLa documentation fournit un exemple pour un serveur avec 4 CPU et 60 utilisateurs concurrents [3] :\n*   Nombre théorique de workers nécessaires basé sur les utilisateurs : 60 / 6 = 10 [3].\n*   Nombre maximal théorique basé sur les CPU : (4 * 2) + 1 = 9 [3].\n*   **Décision finale** : Utiliser **8 workers** HTTP + 1 worker pour le cron [3].\n\n**3. Paramètres de configuration recommandés**\nDans le fichier de configuration, vous devez définir le nombre de workers ainsi que les limites de mémoire et de temps pour la stabilité [3][7] :\n\n```ini\n[options]\nlimit_memory_hard = 1677721600\nlimit_memory_soft = 629145600\nlimit_request = 8192\nlimit_time_cpu = 600\nlimit_time_real = 1200\nmax_cron_threads = 1\nworkers = 8\n```\n[3]\n\n**Points importants à noter :**\n*   Le mode multi-processing (nécéssaire pour utiliser plusieurs workers efficacement) est activé en définissant l'option `--workers` sur un entier non nul (ou en utilisant le fichier de configuration ci-dessus) [2][7].\n*   Ce mode n'est disponible que sur les systèmes basés sur Unix (non disponible sur Windows) [2][7].\n*   L'ajout de workers augmente la capacité de concurrence mais ne corrige pas automatiquement les problèmes de performance liés au code ; si des opérations restent lentes, l'origine est probablement dans le code ou les personnalisations [1].\n*   Il est recommandé d'utiliser un système de surveillance pour mesurer la charge CPU et s'assurer qu'elle reste dans une plage optimale (par exemple entre 7 et 7.5 dans l'exemple fourni) [3].\n\nCette réponse s'applique à la version **Odoo 18.0** [1][2][3][4][5][6][7][8].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 8,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 36.73,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer covers the rule of thumb, cron worker note, user per worker estimate, and example configuration—all key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-14",
+      "error": null,
+      "answer": "To define a custom paper format for a PDF report in Odoo 18, you must create a record of the `report.paperformat` model [1]. This record can be included in your module's XML data files [9].\n\n**Attributes for `report.paperformat`**\nYou can configure the following attributes in the record [1]:\n*   `name`: Mandatory; serves as a mnemonic/description for the format [1].\n*   `format`: Must be set to `custom` if you are defining specific page dimensions [1].\n*   `page_height` and `page_width`: Page dimensions in millimeters [1].\n*   `orientation`: Either `Landscape` or `Portrait` [1].\n*   `margin_top`, `margin_bottom`, `margin_left`, `margin_right`: Margin sizes in millimeters [1].\n*   `dpi`: Output DPI; defaults to 90 [1].\n*   `header_line`: Boolean to display a header line [1].\n*   `header_spacing`: Header spacing in millimeters [1].\n\n**Example XML Record**\nHere is an example of how to define a custom paper format (specifically for a French Bank Check) in XML [1]:\n\n```xml\n<record id=\"paperformat_frenchcheck\" model=\"report.paperformat\">\n    <field name=\"name\">French Bank Check</field>\n    <field name=\"default\" eval=\"True\"/>\n    <field name=\"format\">custom</field>\n    <field name=\"page_height\">80</field>\n    <field name=\"page_width\">175</field>\n    <field name=\"orientation\">Portrait</field>\n    <field name=\"margin_top\">3</field>\n    <field name=\"margin_bottom\">3</field>\n    <field name=\"margin_left\">3</field>\n    <field name=\"margin_right\">3</field>\n    <field name=\"header_line\" eval=\"False\"/>\n    <field name=\"header_spacing\">3</field>\n    <field name=\"dpi\">80</field>\n</record>\n```\n\n**Linking to a Report**\nOnce defined, you can associate this paper format with a specific report action by referencing it in the `paperformat` field of the `ir.actions.report` record, if necessary [4]. The report actions are typically stored in a file ending with `_reports.xml` within a `report` folder in your module [9].\n\nThis information applies to **Odoo 18.0** [1][4][9].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 42.21,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the cited sources, with no unsupported claims.",
+        "correctness": 5,
+        "correctness_reason": "The answer accurately covers the creation of a report.paperformat record, its attributes, and linking it to a report, matching the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R18-15",
+      "error": null,
+      "answer": "In Odoo 18, you should place your upgrade script in the following directory structure within your module:\n\n`$module/migrations/$version/{pre,post,end}-*.py`\n\nAlternatively, since Odoo 13, the top-level directory can also be named `upgrades`, which is preferred to avoid confusion:\n\n`$module/upgrades/$version/{pre,post,end}-*.py`\n\nWhere:\n*   `$module` is the name of your module.\n*   `$version` is the full version of the module (including Odoo's major version and the module's minor version).\n*   `{pre,post,end}-*.py` is the filename, where the prefix determines the phase and order of execution [1].\n\nFor example, for a module named `awesome_partner` being upgraded to version `2.0` on Odoo 17 (as shown in the documentation), the structure would look like this:\n\n```text\nawesome_partner/\n|-- migrations/\n|   |-- 17.0.2.0/\n|   |   |-- pre-exclamation.py\n```\n\nNote that upgrade scripts are only executed when the module is being updated, so the `$version` directory must be higher than the installed version and equal to or lower than the updated version [1].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 1,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 37.59,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "One minor detail about version constraints not supported by sources.",
+        "correctness": 5,
+        "correctness_reason": "All key points are included and accurate.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-01",
+      "error": null,
+      "answer": "To create a scheduled action (`ir.cron`) in Odoo 19, you must define a record that specifies the frequency, the target model, and the code to be executed. Below are the key components and best practices for creating and implementing these actions.\n\n### 1. Define the Scheduled Action Record\nA scheduled action is an `ir.cron` record with specific fields that control its behavior [1]. The primary fields include:\n\n*   **`name`**: The name of the scheduled action, mainly used for log display [1].\n*   **`interval_number`**: The number of time units between executions [1].\n*   **`interval_type`**: The unit of measure for the frequency (`minutes`, `hours`, `days`, `weeks`, or `months`) [1].\n*   **`model_id`**: The Odoo model on which the action will be called [1].\n*   **`code`**: The Python code content of the action [1].\n*   **`nextcall`**: The date and time of the next planned execution [1].\n*   **`priority`**: The priority when multiple actions execute simultaneously [1].\n\n### 2. Write the Cron Function\nYou must define a method in your model that contains the logic for the scheduled action. The `code` field in the `ir.cron` record typically contains a simple call to this method, such as:\n\n```python\nmodel.<method_name>()\n```\n[1]\n\nWhen writing the cron function, follow these guidelines:\n*   **Batching**: Process records in small batches (taking no more than a few seconds) to avoid blocking workers or hitting timeouts [5].\n*   **Commit Progress**: Use `self.env['ir.cron']._commit_progress()` to notify the framework of progress. This allows the framework to commit work after each batch and resume if interrupted [5].\n*   **Idempotency**: Ensure the action is idempotent, meaning it should not cause side effects if run more frequently than expected [7].\n*   **Locking**: When processing individual records, use `record.try_lock_for_update()` to lock the record and check for existence, and `filtered_domain` to ensure the record still meets the criteria [4].\n\nExample of a cron function that processes records in a batch:\n\n```python\ndef _cron_do_something(self, *, limit=300):  # limit: allows for tweaking\n    domain = [('state', '=', 'ready')]\n    records = self.search(domain, limit=limit)\n    records.do_something()\n    # notify progression\n    remaining = 0 if len(records) == limit else self.search_count(domain)\n    self.env['ir.cron']._commit_progress(len(records), remaining=remaining)\n```\n[5]\n\n### 3. Security and Execution Limits\n*   **Failure Limits**: If a scheduled action encounters an error or timeout three consecutive times, it skips the current execution and is marked as failed. If it fails five consecutive times over at least seven days, it is deactivated and the DB admin is notified [3].\n*   **Hard Limits**: A hard-limit exists for cron execution at the database level, after which the process is killed [3].\n*   **Worker Limits**: You can set a soft limit on how long a cron worker is allowed to live using the `--limit-time-worker-cron` command-line option, which defaults to 0 (disabled) [8].\n\n### 4. Testing and Execution\n*   **Do Not Call Directly**: You should not call cron functions directly in your code [2].\n*   **Testing**: To test a cron function, call `IrCron.method_direct_trigger` in registry test mode [2].\n*   **Odoo.sh Specifics**: On Odoo.sh, scheduled actions run on a best-effort basis and should not be expected to run more often than every five minutes [7].\n\n### 5. Configuration\nEnsure that your server has enough workers to handle cron jobs. A rule of thumb for worker calculation is `(#CPU * 2) + 1`, keeping in mind that cron workers require CPU resources [6]. If you are not using the `--database` option, cron workers will run on every available database [9].\n\nThis applies to **Odoo 19.0**.",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 2,
+      "citations": 9,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 42.77,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "It covers the required fields and batch processing as in the reference answer, plus additional relevant details.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-02",
+      "error": null,
+      "answer": "Pour définir un nouveau service dans le framework JavaScript d'Odoo 19, vous devez créer un objet qui implémente une interface spécifique et l'enregistrer dans le registre des services (`services registry`). Voici les étapes et les détails techniques :\n\n### 1. Structure de l'objet Service\n\nUn service doit implémenter les éléments suivants :\n\n*   **`dependencies`** (optionnel) : Une liste de chaînes de caractères représentant les noms des autres services dont ce service a besoin [7].\n*   **`start(env, deps)`** : C'est la méthode principale de définition du service [7].\n    *   `env` : L'environnement de l'application [7].\n    *   `deps` : Un objet contenant les références à toutes les dépendances demandées (si elles sont déclarées dans `dependencies`) [7].\n    *   **Retour** : Cette fonction peut retourner soit une valeur, soit une promesse (`Promise`) qui résout vers une valeur [7]. Si le service ne retourne aucune valeur (par exemple s'il effectue simplement des effets de bord), sa valeur sera définie comme `null` dans `env.services` [7].\n*   **`async`** (optionnel) : Une valeur booléenne ou une liste de chaînes de caractères [7].\n    *   Si défini, cela indique que le service fournit une API asynchrone [7].\n    *   Ce flag signale que tous les appels asynchrones provenant de composants doivent être laissés en attente si le composant est détruit avant la fin de l'appel, ce qui est un comportement sûr par défaut pour éviter les risques liés à l'utilisation de composants inactifs [7].\n\n### 2. Enregistrement du service\n\nVous devez importer le `registry` depuis `@web/core/registry` et ajouter votre service à la catégorie `\"services\"` [4]. Le nom utilisé lors de l'ajout au registre est le nom du service [4].\n\n### 3. Exemple de code\n\nL'exemple suivant montre comment enregistrer un service simple qui affiche une notification toutes les 5 secondes [4] :\n\n```javascript\nimport { registry } from \"@web/core/registry\";\n\nconst myService = {\n    dependencies: [\"notification\"],\n    start(env, { notification }) {\n        let counter = 1;\n        setInterval(() => {\n            notification.add(`Tick Tock ${counter++}`);\n        }, 5000);\n    }\n};\n\nregistry.category(\"services\").add(\"myService\", myService);\n```\n\n### 4. Utilisation du service\n\n*   **Dans un composant** : La méthode appropriée pour utiliser un service dans un composant est le hook `useService`, qui retourne une référence à la valeur du service [6].\n*   **Dans un autre service** : Un service qui dépend d'autres services et a correctement déclaré ses `dependencies` recevra automatiquement une référence aux services correspondants dans le second argument de la méthode `start` [6].\n\n### 5. Bonnes pratiques\n\nIl est recommandé d'encapsuler la plupart du code qui n'est pas un composant dans un service, en particulier s'il produit des effets de bord [4]. Cela est très utile pour les tests, car les tests peuvent choisir quels services sont actifs, réduisant ainsi les chances que des effets de bord indésirables interfèrent avec le code testé [4].\n\n*Toutes les informations ci-dessus s'appliquent à Odoo 19.0.*",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 56.62,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "Every statement is supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer includes all key points of the reference answer and adds accurate, relevant details without omitting anything important.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-03",
+      "error": null,
+      "answer": "In Odoo 19, you can display a notification to the user from JavaScript using the **`notification` service**. This service allows components to display notifications by calling the `add` method [1][3].\n\n### Basic Usage\nTo use the notification service, you must first import it using `useService` within your component [3][6].\n\n**Simple Notification:**\n```javascript\nconst notificationService = useService(\"notification\");\nnotificationService.add(\"I'm a very simple notification\");\n```\n[3]\n\n**Notification with Options:**\nYou can pass a message string and an options object to the `add` method [5]. Common options include:\n- `title`: A string displayed at the top.\n- `type`: Determines the style (`\"info\"`, `\"success\"`, `\"warning\"`, `\"danger\"`). The default is `\"warning\"` [1][5].\n- `sticky`: A boolean (default `false`). If `true`, the notification stays until dismissed; otherwise, it closes automatically [1][5].\n- `buttons`: An array of button objects to display actions within the notification [5].\n\n**Example with Title and Type:**\n```javascript\nthis.notification.add({\n    title: _t(\"Success\"),\n    message: _t(\"Your signature request has been sent.\")\n});\nthis.notification.add({\n    title: _t(\"Error\"),\n    message: _t(\"Filter name is required.\"),\n    type: \"danger\",\n});\n```\n[1]\n\n**Example with Buttons:**\n```javascript\nthis.notificationService = useService(\"notification\");\nthis.actionService = useService(\"action\");\n\nthis.notificationService.add(\"You closed a deal!\", {\n    title: \"Congrats\",\n    type: \"success\",\n    buttons: [\n        {\n            name: \"See your Commission\",\n            onClick: () => {\n                this.actionService.doAction(\"commission_action\");\n            },\n        },\n    ],\n});\n```\n[6]\n\n### Notification Types\nThe available types follow Bootstrap toasts styles [4]:\n- **info**: Informational feedback for actions that cannot fail.\n- **success**: Action performed successfully.\n- **warning**: Action partially completed or non-actionable issue.\n- **danger**: Action failed to complete.\n\n[4]\n\n### Alternative: Mobile Apps\nIf you are developing for Odoo Mobile, you can use the `mobile.showNotification` method which takes an object with `title` and `message` properties [2].\n\n```javascript\nmobile.showNotification({'title': 'Simple Notification', 'message': 'This is a test for a simple notification'})\n```\n[2]\n\n### Note on Services\nThe `notification` service is a long-lived piece of code that can also be imported by other services if they declare it as a dependency [9][10].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 8,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.4,
+      "judge": {
+        "faithfulness": 3,
+        "faithfulness_reason": "Includes an unsupported default type and omits the fact that add returns a close function, so not all statements are fully supported.",
+        "correctness": 3,
+        "correctness_reason": "It covers most key points but misses the return‑function detail from the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-04",
+      "error": null,
+      "answer": "To patch an existing Owl component in Odoo 19, you should use the `patch` function on the component's prototype. Since components are defined by JavaScript classes, they can be patched similarly to other JavaScript objects. It is recommended to use the `setup` method within the patch, as this allows for easy integration of hooks or logic modifications [1].\n\nHere is the code example for patching a component:\n\n```javascript\npatch(MyComponent.prototype, {\n  setup() {\n    useMyHook();\n  },\n});\n```\n\n[1]\n\n**Note:** This answer applies specifically to **Odoo 19.0**.",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 1,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.0,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the cited source.",
+        "correctness": 5,
+        "correctness_reason": "The answer covers the key points: patching via prototype and using setup method, matching the reference.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-05",
+      "error": null,
+      "answer": "To add a JavaScript file to an assets bundle in Odoo 19, you must declare the file path in the `assets` section of your module's `__manifest__.py` file [3].\n\nHere are the specific methods and examples based on the official documentation for Odoo 19:\n\n**1. Using the Standard Append Operation**\nBy default, adding a simple string (file path or glob pattern) to a bundle appends the files to the end of that bundle [4]. You can use glob syntax to include multiple files or a single file path [3].\n\nExample in `__manifest__.py`:\n```python\n'assets': {\n    'web.assets_common': [\n        'my_addon/static/src/js/**/*',\n    ],\n},\n```\n[4]\n\n**2. Adding to the Frontend Bundle**\nIf your JavaScript is intended for the public website or portal, you should target the `web.assets_frontend` bundle [2][3]. This bundle is specific to public website assets such as ecommerce, portal, forum, and blog [3].\n\nExample in `__manifest__.py`:\n```python\n{\n    # ...\n    'assets': {\n        'web.assets_frontend': [\n            'your_module/static/src/portal_component/**/*',\n        ],\n    }\n}\n```\n[2]\n\n**3. Creating a Custom Bundle**\nYou can also create a new, custom assets bundle. This is useful for standalone applications or specific contexts. You can include other core bundles (like `web._assets_core`) using the `include` operation before adding your own files [5].\n\nExample in `__manifest__.py`:\n```python\n{\n    # ...\n    'assets': {\n        'your_module.assets_standalone_app': [\n            ('include', 'web._assets_helpers'),\n            'web/static/src/scss/pre_variables.scss',\n            'web/static/lib/bootstrap/scss/_variables.scss',\n            ('include', 'web._assets_bootstrap'),\n            ('include', 'web._assets_core'),\n            'your_module/static/src/standalone_app/**/*',\n        ],\n    }\n}\n```\n[5]\n\n**Key Considerations:**\n*   **Bundle Types:** Assets are grouped by bundles, which are lists of file paths for specific types (`xml`, `js`, `css`, or `scss`) [3].\n*   **Conflict Avoidance:** If you create a standalone app bundle, ensure your files are not also included in existing bundles like `web.assets_backend` or `web.assets_frontend` via broad globs, as this can cause startup code conflicts [5].\n*   **Operations:** While `append` (default) is most common, other operations like `before`, `after`, `replace`, and `remove` are available, but they require the target file to be declared beforehand in the hierarchy or with a lower sequence number [6].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.17,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the sources",
+        "correctness": 5,
+        "correctness_reason": "Answer covers all key points of reference answer",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-06",
+      "error": null,
+      "answer": "To add an item to the systray in Odoo 19, you must register an Owl component to the `systray` registry. The systray is the right part of the navbar where widgets like the messaging menu are displayed [5].\n\n**Steps to add a systray item:**\n\n1.  **Create an Owl Component**: The component class must be defined, and its root element should be a `<li>` tag to ensure proper styling [4].\n2.  **Register to the Systray Registry**: Use the `registry` from `@web/core/registry` to add your component to the `\"systray\"` category [1][4].\n\n**Code Example:**\n\n```javascript\nimport { registry } from \"@web/core/registry\";\n\nclass MySystrayItem extends Component {\n    // some component ...\n}\n\nregistry.category(\"systray\").add(\"myAddon.myItem\", {\n    Component: MySystrayItem,\n});\n```\n[4]\n\n**Configuration Options:**\n\nWhen adding the item, you can provide an object with the following keys:\n*   `Component`: The component class representing the item [4].\n*   `props` (optional): Properties to pass to the component [4].\n*   `isDisplayed` (optional): A function that takes the `env` and returns a boolean. If `true`, the item is displayed; otherwise, it is removed [4].\n\n**Ordering:**\n\nSystray items are ordered based on a `sequence` number, which defaults to 50. The lowest sequence number appears on the right, and the highest sequence number appears on the left in the systray menu [1][4]. You can specify the sequence when adding the item:\n\n```javascript\nconst item = {\n    Component: MySystrayItem\n};\nregistry.category(\"systray\").add(\"myaddon.some_description\", item, { sequence: 43 });\n```\n[4]\n\nAlternatively, you can add the component class directly with a sequence option:\n\n```javascript\nimport { registry } from \"@web/core/registry\"\nclass MySystrayComponent extends Component {\n    ...\n}\nregistry.category(\"systray\").add(\"MySystrayComponent\", MySystrayComponent, { sequence: 1 });\n```\n[1]\n\nThese items are Owl components and can interact with services just like other components [5].",
+      "tools": [
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 7.43,
+      "judge": {
+        "faithfulness": 3,
+        "faithfulness_reason": "A couple of claims about default sequence and ordering are not directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "All key points of the reference answer are correctly addressed and no errors are present.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-07",
+      "error": null,
+      "answer": "En Odoo 19, le fichier manifeste d'un module est un fichier Python nommé `__manifest__.py` qui sert à déclarer un paquet Python en tant que module Odoo et à spécifier les métadonnées du module [1]. Il contient un unique dictionnaire Python où chaque clé spécifie une métadonnée [1].\n\nVoici les principaux champs disponibles et leurs descriptions :\n\n*   **`name`** (`str`, requis) : Le nom lisible de manière humaine du module [1]. C'est le seul champ strictement obligatoire [6].\n*   **`version`** (`str`) : La version du module, qui devrait suivre les règles de versioning sémantique [1].\n*   **`description`** (`str`) : Une description étendue du module, au format reStructuredText [1].\n*   **`author`** (`str`) : Le nom de l'auteur du module [1].\n*   **`website`** (`str`) : L'URL du site web de l'auteur du module [1].\n*   **`license`** (`str`) : La licence de distribution. La valeur par défaut est `LGPL-3` [1]. Les valeurs possibles incluent `GPL-2`, `GPL-3`, `AGPL-3`, `OEEL-1`, `OPL-1`, etc. [1].\n*   **`depends`** : Une liste des modules Odoo qui doivent être chargés avant celui-ci (dépendances) [3].\n*   **`data`** : Une liste de fichiers (XML ou CSV) contenant des données maîtresses qui sont toujours chargées lors de l'installation [1].\n*   **`demo`** : Une liste de fichiers contenant des données de démonstration, chargées optionnellement [1].\n*   **`category`** : La catégorie de classification du module dans Odoo [3].\n*   **`assets`** : Une liste de fichiers SCSS et JS (souvent utilisé dans les modules de thème) [3].\n\nUn exemple de structure de manifeste est le suivant [1] :\n\n```python\n{\n    'name': \"A Module\",\n    'version': '1.0',\n    'depends': ['base'],\n    'author': \"Author Name\",\n    'category': 'Category',\n    'description': \"\"\"\n    Description text\n    \"\"\",\n    # data files always loaded at installation\n    'data': [\n        'views/mymodule_view.xml',\n    ],\n    # data files containing optionally loaded demonstration data\n    'demo': [\n        'demo/demo_data.xml',\n    ],\n}\n```\n\nLes fichiers de données doivent être ajoutés dans le manifeste pour être chargés par le système [2].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.55,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "One minor field (website) is mentioned without source support",
+        "correctness": 5,
+        "correctness_reason": "All key points of the reference answer are correctly covered",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-08",
+      "error": null,
+      "answer": "In Odoo 19, you can enable the profiler in two main ways: from the user interface (for web requests) or from Python code (for any code, including tests) [1].\n\n### 1. Enable from the User Interface\nThis method profiles web requests and saves results into `ir.profile` records [1].\n\n**Step 1: Enable globally on the database**\nBefore starting a session, the profiler must be enabled globally. You can do this in two ways [1]:\n*   **Via Developer Mode:** Enable developer mode, open the developer mode tools, and toggle the **Enable profiling** button. A wizard will appear to select an expiry time; click **ENABLE PROFILING** [1].\n*   **Via Settings:** Go to **Settings --> General Settings --> Performance** and set a time in the **Enable profiling until** field [1].\n\n**Step 2: Enable for your session**\nOnce enabled globally, toggle the **Enable profiling** button in the developer mode tools again to activate it for your specific user session [1]. By default, the **Record sql** and **Record traces** options are enabled [1].\n\n**Note:** Odoo Online databases cannot be profiled [1].\n\n### 2. Enable from Python Code\nThis is useful for profiling specific methods, tests, or parts of the code [1].\n\nYou start the profiler by using it as a context manager. You can specify what data to record using the `collectors` parameter [1][2].\n\n**Basic Example:**\n```python\nwith Profiler():\n    do_stuff()\n```\n[2]\n\n**Example with specific collectors:**\n```python\nwith Profiler(collectors=['sql', PeriodicCollector(interval=0.1)]):\n    do_stuff()\n```\n[2]\n\n**Example in tests:**\nA shortcut `self.profile()` is available for test classes [2].\n```python\nwith self.profile():\n    with self.assertQueryCount(__system__=1211):\n        do_stuff()\n```\n*Note: The profiler is called outside of the `assertQueryCount` to catch queries made when exiting the context manager (e.g., flush) [2].*\n\n### Collectors\nBy default, the profiler enables the **SQL** and **Periodic** collectors, whether enabled via UI or Python [4].\n\nThe available collectors in Odoo 19 are [4]:\n*   **SQL collector**: Python key `sql`, Class `SqlCollector` (UI toggle: Record sql)\n*   **Periodic collector**: Python key `traces_async`, Class `PeriodicCollector` (UI toggle: Record traces)\n*   **QWeb collector**: Python key `qweb`, Class `QwebCollector` (UI toggle: Record qweb)\n*   **Sync collector**: Python key `traces_sync`, Class `SyncCollector` (No UI toggle)\n\n### Important Considerations\n*   **Resource Usage:** Running the profiler consumes significant server resources. Avoid running it for too long; the goal is to record a specific action [3].\n*   **Overhead:** The SQL collector's overhead can be significant if many small queries are executed. You may need to disable the profiler to measure the real impact of code changes [5].\n*   **Memory:** Profiling results can be memory-intensive. If you encounter HTTP 500 errors during rendering (e.g., for long requests or installs), you may need to start the server with a higher memory limit: `--limit-memory-hard $((8*1024**3))` [5].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 6.21,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "The answer includes a claim that Odoo Online databases cannot be profiled, which is not explicitly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "All key points from the reference answer are covered accurately, and the answer correctly explains both UI and Python methods for enabling the profiler.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-09",
+      "error": null,
+      "answer": "In Odoo 19, search domains are first-order logical predicates used to filter and search recordsets by combining simple conditions on field expressions with logical operators [1]. You can build and combine domains using the `Domain` class in Python or through list-based representations [1][2].\n\n### 1. Using the `Domain` Class (Python)\n\nThe `Domain` class provides a safe and structured way to build domains [1]. It is recommended for manipulating domains to avoid security pitfalls like user injection [10].\n\n**Simple Conditions**\nA simple condition is defined as `(field_expr, operator, value)` [1].\n*   **Field Expression:** Can be a field name or a relationship traversal using dot-notation (e.g., `'partner_id.country'`) [1].\n*   **Date Granularity:** For date/time fields, you can use granularities like `'year_number'`, `'month_number'`, etc. [1].\n\n```python\n# simple condition domains\nd1 = Domain('name', '=', 'abc')\nd2 = Domain('phone', 'like', '7620')\n```\n\n**Combining Domains**\nYou can combine `Domain` objects using bitwise operators:\n*   `&` for AND\n*   `|` for OR\n*   `~` for NOT\n\n```python\n# combine domains\nd3 = d1 & d2  # and\nd4 = d1 | d2  # or\nd5 = ~d1      # not\n```\n\n**Complex Logical Structures**\nFor more complex structures, use static methods:\n*   `Domain.AND([...])`: Combines a list of domains with AND.\n*   `Domain.OR([...])`: Combines a list of domains with OR.\n*   `Domain.TRUE` / `Domain.FALSE`: Constants for true/false domains.\n\n**Example: Search Partners**\nTo search for partners named *ABC* with a phone or mobile number containing *7620*:\n\n```python\nDomain('name', '=', 'ABC') & (\n  Domain('phone', 'ilike', '7620') | Domain('mobile', 'ilike', '7620')\n)\n```\n\n**Example: Nested Domains (One2many/Many2one)**\nTo search sales orders to invoice that have at least one line with a product out of stock, use the `any` operator:\n\n```python\nDomain('invoice_status', '=', 'to invoice') \\\n  & Domain('order_line', 'any', Domain('product_id.qty_available', '<=', 0))\n```\n\n**Example: Date Granularity**\nTo search for all partners born in February:\n\n```python\nDomain('birthday.month_number', '=', 2)\n```\n\n### 2. List-Based Representation (Prefix Notation)\n\nDomains can also be represented as lists of criteria or logical operators in prefix notation [2][8][9]. This format is often used in XML views or when serializing domains [2].\n\n**Basic Criteria**\nA criterion is a triplet: `('field_name', 'operator', 'value')` [8][9]. By default, criteria in a list are combined with an implicit AND [8][9].\n\n```python\n[('product_type', '=', 'service'), ('unit_price', '>', 1000)]\n```\n\n**Explicit Logical Operators**\nUse `&` (AND), `|` (OR), and `!` (NOT) in prefix position [8][9].\n\n*   **AND:** `['&', ('field1', 'op1', 'val1'), ('field2', 'op2', 'val2')]`\n*   **OR:** `['|', ('field1', 'op1', 'val1'), ('field2', 'op2', 'val2')]`\n*   **NOT:** `['!', ('field1', 'op1', 'val1')]`\n\n**Complex Example**\nTo select products which are services OR have a unit price NOT between 1000 and 2000:\n\n```python\n['|',\n    ('product_type', '=', 'service'),\n    '!', '&',\n        ('unit_price', '>=', 1000),\n        ('unit_price', '<', 2000)\n]\n```\n\n**XML Usage Note**\nWhen using these operators in XML views, you must use entity references because `<` and `&` are reserved characters in XML: use `&lt;` for `<` and `&amp;` for `&` [9].\n\n```xml\n<filter name=\"negative\" domain=\"[('test_val', '&lt;', 0)]\"/>\n```\n\n### 3. Security Best Practices\n\nWhen building domains dynamically, especially with user input, always use the `Domain` class rather than direct list manipulation to prevent security issues like domain injection [10].\n\n```python\n# Better approach using Domain class\ndomain = Domain(...)\ndomain &= Domain('user_id', '=', self.env.uid)\nself.search(domain)\n```\n\n### 4. JavaScript Domains (Web Client)\n\nIn the Odoo web client (JavaScript), domains are also represented as lists or string expressions [7]. The `Domain` class in JavaScript provides methods to combine domains:\n*   `Domain.and(domains)`: Intersection of domains.\n*   `Domain.or(domains)`: Union of domains.\n*   `Domain.not(domain)`: Negation of a domain.\n*   `Domain.combine(domains, operator)`: Combines domains with 'AND' or 'OR'.\n\n```javascript\n// Example of combining domains in JS\nDomain.and([[[\"a\", \"=\", 1]], \"[('uid', '<=', uid)]\"]);\n```\n\nAll information above applies to **Odoo 19.0**.",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 5.63,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "One minor detail (date granularity example) is not directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "All key points of the reference answer are included and correctly explained.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-10",
+      "error": null,
+      "answer": "Based on the provided sources for **Odoo 19**, you can run code with a different context, user, or company by using specific `Model` environment alteration methods.\n\n**1. Altering the Environment (Context, User, Company)**\nThe ORM API provides specific methods on the `Model` object to alter the environment in which code is executed [5]. These methods are:\n*   `Model.with_context`\n*   `Model.with_user`\n*   `Model.with_company`\n*   `Model.with_env`\n*   `Model.sudo`\n\n**2. Changing the Company**\nTo access fields or perform actions in a specific company (other than the main company `self.env.company`), you should use the `with_company` method. This is recommended whenever computing or creating data that may behave differently across companies to avoid errors [3].\n\nExample code:\n```python\n# Accessed as the desired company (company_B)\nval = record.with_company(company_B).company_dependent_field\n# record.with_company(company_B).env.company == company_B\n```\n\nIt is best practice to use `with_company` in computed fields and onchanges to ensure the right company context is applied:\n```python\n@api.onchange('field_name')\ndef _onchange_field_name(self):\n    self = self.with_company(self.company_id)\n    ...\n\n@api.depends('field_2')\ndef _compute_field_3(self):\n    for record in self:\n        record = record.with_company(record.company_id)\n        ...\n```\n\n**3. Changing the Context (e.g., Language)**\nYou can modify the context (such as the language) using `with_context`. This is useful for external APIs or specific operations where a different language or context key is required [6].\n\nExample code:\n```python\nModel = self.env[\"res.partner\"].with_context({\"lang\": \"en_US\"})\nrecords = Model.search([(\"name\", \"ilike\", \"%deco%\"), (\"is_company\", \"=\", True)])\n```\n\n**4. Accessing Environment Data**\nThe current environment can be accessed via `records.env`. This object contains lazy properties such as `Environment.user`, `Environment.company`, `Environment.lang`, and `Environment.companies` [9]. When creating a new recordset from another, the environment is inherited unless explicitly altered using the methods above [9].\n\n**5. JavaScript/Web Client Context**\nIf you are working in the web client (JavaScript), the `user` service provides the current user context (language, timezone, etc.) [1][2]. You can also pass a custom context to server methods by using `CompoundContext` [4]. For example:\n```javascript\nmodel.call(\"my_method\", {context: new instance.web.CompoundContext({'new_key': 'key_value'})})\n```\nAdditionally, when executing actions programmatically in JavaScript, you can extend the action context using the `additional_context` argument [7].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 8,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.51,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All listed methods match the reference, and every statement is supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer includes all key methods from the reference and accurately describes their purpose, matching the reference answer’s content.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-11",
+      "error": null,
+      "answer": "In Odoo 19, you mark a string in Python code as translatable by wrapping the literal string in a specific function call. Here are the methods:\n\n**1. Using `odoo.api.Environment._` (Recommended)**\nYou can use the `_` method from the environment when available (e.g., inside model methods):\n```python\ntitle = self.env._(\"Bank Accounts\")\n```\n[1]\n\n**2. Using `odoo.tools.translate._` (Old API)**\nFor backward compatibility or outside of model methods, you can import and use the `_` function from `odoo.tools`:\n```python\nfrom odoo.tools import _\ntitle = _(\"Bank Accounts\")\n```\n[1]\n\n**Important Rules:**\n*   **Only literal strings** can be marked for export. You cannot mark expressions or variables directly [1].\n*   **Dynamic Content:** If you need to include dynamic variables, do not use string formatting (like `%` or `.format`) inside the translation function. Instead, pass the variables as parameters to the function [6].\n    *   **Incorrect:** `_(\"Scheduled meeting with %s\" % invitee.name)` [6]\n    *   **Correct:** `_(\"Scheduled meeting with %s\", invitee.name)` [6]\n*   **Context Requirements:** When using `odoo.tools.translate._`, the function inspects local variables to find the language and module context. This can fail if used outside of model methods (e.g., in regular functions or comprehensions) where `self.env` or a context variable is not available [8].\n*   **Timing:** Do not invoke translation lookup at server launch (e.g., in global variables or class attributes), as the user language is not yet known. Use lazy translation (`_lt`) in such cases [7].\n\nThis applies to **Odoo 19.0** [1][6][7][8].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.49,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly identifies the key method of marking strings for translation in Odoo 19 and includes accurate additional details.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-12",
+      "error": null,
+      "answer": "Pour écrire un test tour en JavaScript dans Odoo 19, vous devez suivre les étapes suivantes :\n\n1.  **Enregistrer le tour**\n    Vous devez importer le module `web_tour.tour` et enregistrer votre tour avec un nom unique et une URL de départ. Le code exact à utiliser est :\n\n    ```javascript\n    import tour from 'web_tour.tour';\n    tour.register('rental_product_configurator_tour', {\n        url: '/web',  // Here, you can specify any other starting url\n    }, [\n        // Your sequence of steps\n    ]);\n    ```\n    [2]\n\n2.  **Ajouter des étapes (steps)**\n    Chaque étape doit contenir au moins un `trigger`. Vous pouvez utiliser des étapes prédéfinies ou écrire des étapes personnalisées. Voici des exemples d'étapes :\n\n    *   **Exemple simple (clic) :**\n        ```javascript\n        {\n           trigger: '.js_product:has(strong:contains(Chair floor protection)) .js_add',\n           run: \"click\",\n        },\n        ```\n        [2]\n\n    *   **Exemple avec contenu et fonction asynchrone :**\n        ```javascript\n        {\n            isActive: [\"mobile\", \"enterprise\"],\n            content: \"Click on Add a product link\",\n            trigger: 'a:contains(\"Add a product\")',\n            tooltipPosition: \"bottom\",\n            async run(helpers) { //Exactly the same as run: \"click\"\n              helpers.click();\n            }\n        },\n        ```\n        [2]\n\n    *   **Utilisation d'utilitaires prédéfinis :**\n        ```javascript\n        tour.stepUtils.showAppsMenuItem(),\n        ```\n        [2]\n\n**Note sur les tours d'onboarding :**\nSi vous écrivez spécifiquement un tour d'onboarding, la partie JavaScript est identique à celle décrite ci-dessus, mais vous devrez également créer un enregistrement `web_tour.tour` dans un fichier XML pour le lier au système d'onboarding [1][4].\n\n**Débogage :**\nVous pouvez observer ces tours dans un navigateur en appelant `odoo.startTour(\"tour_name\");` dans la console JavaScript, ou en ajoutant `?debug=tests` à l'URL [3]. Lors des tests locaux via le jeu de tests, vous pouvez également utiliser le paramètre `watch=True` (ex: `self.start_tour(\"/web\", \"your_tour_name\", watch=True)`) pour ouvrir automatiquement une fenêtre Chrome et observer l'exécution du tour [5].",
+      "tools": [
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 2.8,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer includes all key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-13",
+      "error": null,
+      "answer": "To save a database dump from the command line in Odoo 19, use the `db dump` subcommand of the `odoo-bin` executable [1].\n\nThe syntax is:\n`$ odoo-bin db dump <database> <dump_path>` [1]\n\n**Arguments:**\n*   **database**: The name of the database you want to dump [1].\n*   **dump_path**: (Optional) The path where the database should be dumped. If not specified, the dump is sent to `stdout` by default [1].\n\n**Options:**\n*   **--format <zip | dump**: Specifies the dump format. Supported formats are `zip` (the default) and `dump` (pg_dump format) [1].\n*   **--no-filestore**: If provided, the zip database is dumped without the filestore [1].\n\nAdditionally, you can specify environment configuration options such as `--addons-path`, `--config`, `--data-dir`, `--db_user`, `--db_password`, `--db_host`, `--db_port`, `--db_sslmode`, and `--pg_path` for this command [4].\n\nThis answer applies to **Odoo 19.0**.",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.5,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer includes all key points from the reference answer and correctly describes the command syntax and options.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-14",
+      "error": null,
+      "answer": "To show a dropdown menu in Odoo 19, you should use the **Dropdown** component [8].\n\nThis component is described as a \"full-featured dropdown\" that allows you to display a menu with a list of items when a toggle is clicked [3][8]. It supports features such as keyboard navigation, sub-dropdowns, and automatic repositioning [3].\n\n**Key Details for Odoo 19:**\n*   **Component Name:** `Dropdown` [8].\n*   **Import Location:** You can import it from `@web/core/dropdown/dropdown` [7].\n*   **Required Slots:** You must populate two OWL slots to use it correctly:\n    *   `default`: Contains the toggle elements (e.g., a button) [3].\n    *   `content`: Contains the elements of the dropdown menu (often using `DropdownItem`) [3].\n\n**Example Usage:**\nHere is a basic example of how to structure the component in XML [1]:\n\n```xml\n<Dropdown>\n  <!-- The content of the \"default\" slot is the component's toggle -->\n  <button class=\"my-btn\" type=\"button\">\n    Click me to toggle the dropdown menu!\n  </button>\n\n  <!-- The \"content\" slot is rendered inside the menu that pops up next to the toggle -->\n  <t t-set-slot=\"content\">\n    <DropdownItem onSelected=\"selectItem1\">Menu Item 1</DropdownItem>\n    <DropdownItem onSelected=\"selectItem2\">Menu Item 2</DropdownItem>\n  </t>\n</Dropdown>\n```\n\nIf you need to control the dropdown programmatically (open/close via code), you can use the `useDropdownState` hook with the `state` prop [5].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.87,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 4,
+        "correctness_reason": "Answer covers the main component and usage, but omits the explicit close‑on‑outside‑click behavior mentioned in the reference.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "R19-15",
+      "error": null,
+      "answer": "To use the `upgrade-util` helpers in an upgrade script in **Odoo 19**, follow these steps:\n\n1.  **Install the library**:\n    *   If you manage Odoo yourself, clone the repository and start Odoo with the `src` directory prepended to the `--upgrade-path` option [4].\n        ```console\n        $ ./odoo-bin --upgrade-path=/path/to/upgrade-util/src,/path/to/other/upgrade/script/directory [...]\n        ```\n    *   Alternatively, on platforms where you do not manage Odoo, you can install it via `pip` [4]:\n        ```console\n        $ python3 -m pip install git+https://github.com/odoo/upgrade-util@master\n        ```\n    *   On Odoo.sh, add `odoo_upgrade @ git+https://github.com/odoo/upgrade-util@master` to the `requirements.txt` of your custom repository [4].\n\n2.  **Import the helper**:\n    In your upgrade script, import `util` from `odoo.upgrade` [1]:\n    ```python\n    from odoo.upgrade import util\n    ```\n    Once imported, the helper functions are available to be called through `util` [1].\n\n3.  **Use the helpers in the `migrate` function**:\n    You can use `util` to access ORM helpers and other utilities. For example, to get the environment object:\n    ```python\n    def migrate(cr, version):\n        env = util.env(cr)\n        # Rest of the script\n    ```\n    [5]\n\n4.  **Note on parameters**:\n    The `cr` parameter in `util` functions always refers to the database cursor. You should pass the `cr` received as a parameter in the `migrate` function. Not all functions require this parameter [6].\n\nThese helpers facilitate data consistency, handle indirect references, and allow calling functions to reduce development risks [3].",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.77,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "One minor detail (util.env) is not supported by the sources.",
+        "correctness": 5,
+        "correctness_reason": "All key points from the reference answer are included and correctly explained.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-01",
+      "error": null,
+      "answer": "Entre Odoo 18.0 et Odoo 19.0, les principales modifications de l'API externe sont les suivantes :\n\n**1. Introduction de la nouvelle API JSON-2 (`/json/2`)**\n*   Une nouvelle API, la **External JSON-2 API**, a été ajoutée. Elle rend une partie de l'API de référence/ORM/modèle disponible via HTTP à l'intermédiaire du point d'entrée `/json/2` [1].\n*   Cette nouvelle API est proposée comme remplaçant aux anciennes API XML-RPC et JSON-RPC [1].\n*   L'accès aux données via cette API externe n'est disponible que sur les plans de prix *Custom* d'Odoo. Il n'est pas disponible sur les plans *One App Free* ou *Standard* [1].\n\n**2. Dépréciation des anciennes API RPC**\n*   Les API XML-RPC et JSON-RPC (aux points d'entrée `/xmlrpc`, `/xmlrpc/2` et `/jsonrpc`) sont programmées pour être supprimées dans Odoo 22 (automne 2028) et Online 21.1 (hiver 2027) [2].\n*   La nouvelle API `external_api` (JSON-2) agit comme le remplaçant de ces anciennes interfaces [2].\n*   Les contrôleurs utilisant `@route(type='jsonrpc')` (connus sous le nom `type='json'` jusqu'à Odoo 18) ne sont pas concernés par cette notification de dépréciation [2].\n\n**3. Gestion programmée des clés API**\n*   De nouvelles méthodes RPC sont fournies pour générer et révoquer les clés API de manière programmatique [4].\n    *   La génération s'effectue via `res.users.apikeys.generate` [7].\n    *   La révocation s'effectue via `res.users.apikeys.revoke` [10].\n*   Par défaut, cette gestion programmatique est restreinte aux utilisateurs disposant du droit d'administration *Settings*. Pour permettre à d'autres utilisateurs de gérer les clés, le paramètre système `base.enable_programmatic_api_keys` doit être défini sur `True` dans Paramètres --> Technique --> Paramètres du système [9].\n\nCes changements s'appliquent spécifiquement à la transition d'Odoo 18.0 vers Odoo 19.0 [1][2][4][7][9][10].",
+      "tools": [
+        "compare_versions",
+        "compare_versions"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.51,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer accurately covers the key changes mentioned in the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-02",
+      "error": null,
+      "answer": "Based on the provided sources, the batching mechanism for scheduled actions (`ir.cron`) was significantly restructured between Odoo 18 and Odoo 19:\n\n1.  **Removal of the Explicit Batching API:** In Odoo 18, a specific API method `self.env['ir.cron']._notify_progress(done=XX:int, remaining=XX:int)` was available to allow the scheduler to track progress and manage batches (defaulting to 10 batches per sitting) [2]. This section and the associated API were **removed** in Odoo 19 [2].\n2.  **Shift to Function-Level Batching:** In Odoo 19, the responsibility for batching shifted to the developer's implementation of the cron function itself. The documentation now advises developers to manually split processing so that each call handles a single batch of work that takes \"no more than a few seconds\" [3].\n3.  **Framework-Managed Committing:** In Odoo 19, the framework automatically commits work after each batch and calls the function as many times as necessary to complete the remaining work [3]. This contrasts with Odoo 18, where the API allowed the scheduler to determine if there was remaining work based on the progress reported by the developer [2].\n4.  **Added Hard Limit:** A new hard limit was introduced in Odoo 19 at the database level, after which the process executing cron jobs is killed [1].\n\nThese changes apply to the transition from **Odoo 18.0 to Odoo 19.0** [1][2][3].",
+      "tools": [
+        "compare_versions",
+        "compare_versions"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.84,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "Most statements are supported by the sources, but the assistant omitted the explicit mention of _commit_progress in Odoo 19.",
+        "correctness": 5,
+        "correctness_reason": "The answer captures all key changes to batching behavior between Odoo 18 and 19, including API removal, manual batching, and framework‑managed commits, matching the reference answer's main points.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-03",
+      "error": null,
+      "answer": "In Odoo 18, SQL constraints were defined using the model attribute `_sql_constraints`. This attribute accepted a list of string triples in the format `(name, sql_definition, message)`, where `name` was a valid SQL constraint name, `sql_definition` was a table constraint expression, and `message` was the error message [1][2].\n\nIn Odoo 19, this approach has been replaced. SQL objects are now defined through `Constraint` attributes [1]. Specifically, constraints and indexes are defined using `Constraint`, `Index`, and `UniqueIndex` [2]. The attribute name must begin with an underscore (`_`) to avoid name clashes with field names [5].\n\nA simple example of the new syntax in Odoo 19 is:\n\n```python\n_check_percentage = models.Constraint(\n    'CHECK(percentage >= 0 AND percentage <= 100)',\n    'The percentage of an analytic distribution should be between 0 and 100.',\n)\n```\n[1]\n\nAdditionally, in Odoo 19, error messages can be customized as strings (which will be translated) or as functions that take `(env, diag)` as parameters [5].\n\n*Note: The provided sources describe the changes between Odoo 18.0 and 19.0, so this answer applies to the transition from Odoo 18 to Odoo 19.*",
+      "tools": [
+        "compare_versions",
+        "compare_versions"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.42,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer accurately covers all key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-04",
+      "error": null,
+      "answer": "Non, les sources fournies ne contiennent aucune mention d'un cache de rendu QWeb via une directive `t-cache`.\n\nLes sources documentent les directives suivantes :\n- `t-if` pour les conditions [4].\n- `t-name` pour déclarer un modèle [6].\n- `t-call` pour appeler des sous-modèles [7][8][10].\n- `t-log`, `t-debug` et `t-js` pour le débogage JavaScript [2].\n- `t-set` et `t-value` pour la manipulation de variables [2][7].\n\nAucune de ces sources ne mentionne une directive ou une fonctionnalité spécifique nommée `t-cache` ou un mécanisme de mise en cache de rendu QWeb explicitement documenté sous ce nom dans Odoo 19.",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": false,
+      "tool_called": false,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": false,
+      "attempts": 1,
+      "seconds": 3.08,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements made by the assistant are supported by the provided sources, which contain no mention of a t-cache directive in Odoo 19.",
+        "correctness": 4,
+        "correctness_reason": "The answer correctly states that t-cache is not documented in Odoo 19 but omits the reference that it existed in Odoo 18 and was removed.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-05",
+      "error": null,
+      "answer": "Based on the provided sources, the following command-line commands to manage modules were added in Odoo 19 (specifically noted as added between Odoo 18.0 and 19.0):\n\n**`module install`**\nThis command installs all selected modules straight away. Before using it, the Odoo database must be created and initialized on the PostgreSQL instance [7].\n*   **Command:** `odoo-bin module install <modules>`\n*   **Argument:** `modules` (List of modules you want to install) [7].\n\n**`module uninstall`**\nThis command uninstalls all selected modules straight away [3].\n*   **Command:** `odoo-bin module uninstall <modules>`\n*   **Argument:** `modules` (List of modules you want to uninstall) [3].\n\n**`module upgrade`**\nThis command upgrades all selected modules straight away [5].\n*   **Command:** `odoo-bin module upgrade <modules>`\n*   **Argument:** `modules` (List of modules you want to upgrade; use `base` or `all` for all installed modules) [5].\n*   **Option:** `--outdated` (Only update modules that have a newer version on disk) [5].\n\n**General `module` command**\nThe parent command `module` itself was added, providing subcommands for installing, uninstalling, and upgrading modules, as well as a command to force install demo data [1][9].\n\nThese commands are available for Odoo version 19.0 [1][3][5][7][9][10].",
+      "tools": [
+        "compare_versions",
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.62,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements made are supported by the provided sources.",
+        "correctness": 3,
+        "correctness_reason": "Missing the forcedemo subcommand and explicit note that it did not exist in Odoo 18, which are key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-06",
+      "error": null,
+      "answer": "Based on the provided sources, **no specific ORM changes were introduced in Odoo 19**.\n\nAll available sources covering ORM-related topics (including Models, Fields, Common ORM methods, and Object-Relational Mapping) explicitly state that the content is \"Unchanged between Odoo 18.0 -> 19.0\" [2][7][8][9][10]. Therefore, according to these documents, the ORM API and its components remained the same from Odoo 18.0 to Odoo 19.0.",
+      "tools": [
+        "compare_versions",
+        "compare_versions"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": false,
+      "attempts": 1,
+      "seconds": 2.25,
+      "judge": {
+        "faithfulness": 1,
+        "faithfulness_reason": "The assistant claims no ORM changes, directly contradicting the reference answer that lists several changes.",
+        "correctness": 1,
+        "correctness_reason": "The assistant’s answer does not provide the key points of the reference answer and is therefore incorrect.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-07",
+      "error": null,
+      "answer": "The definition of options for a custom website snippet differs significantly between Odoo 18 and Odoo 19 in terms of implementation technology and registration.\n\n**Odoo 18**\nIn Odoo 18, options are defined directly within XML templates by inheriting the `website.snippet_options` template [1].\n*   **Method:** You create an XML file (e.g., in `/website_airproof/views/snippets/s_airproof_snippet.xml`) that inherits from `website.snippet_options` [4].\n*   **Implementation:** You use specific XML tags such as `<we-select>`, `<we-button>`, `<we-button-group>`, and `<we-title>` inside a `<div>` with a `data-selector` attribute corresponding to the snippet's CSS class [4].\n*   **Inner Content:** To make a snippet \"inner content\" (droppable into other blocks), you must extend the `so_content_addition_selector` variable via an XPath in the same XML template [3][4].\n\nExample from Odoo 18 [4]:\n```xml\n<template id=\"s_airproof_snippet_options\" inherit_id=\"website.snippet_options\" name=\"Airproof - Snippets Options\">\n   <xpath expr=\".\" position=\"inside\">\n      <div data-selector=\".s_airproof_snippet\">\n         <we-select string=\"Layout\">\n            <we-button data-select-class=\"\">Default</we-button>\n            <we-button data-select-class=\"s_airproof_snippet_portrait\">Portrait</we-button>\n            <we-button data-select-class=\"s_airproof_snippet_square\">Square</we-button>\n            <we-button data-select-class=\"s_airproof_snippet_landscape\">Landscape</we-button>\n         </we-select>\n         <we-title>Space</we-title>\n         <we-button-group string=\"Before\">\n            <we-button data-select-class=\"mt-0\">1</we-button>\n            <we-button data-select-class=\"mt-3\">2</we-button>\n            <we-button data-select-class=\"mt-5\">3</we-button>\n         </we-button-group>\n      </div>\n   </xpath>\n</template>\n```\n\n**Odoo 19**\nIn Odoo 19, the approach shifts to a JavaScript-based component architecture [2].\n*   **Method:** Options are defined as **OWL components** written in JavaScript and rendered using XML templates [2].\n*   **Registration:** Each option must be registered through a **builder plugin** and loaded in the editor assets [2].\n*   **Asset Bundle:** You must add the specific JavaScript and XML files to the `website.website_builder_assets` bundle in your module [2].\n\n**Summary of Differences**\n*   **Odoo 18:** Uses direct XML inheritance and specific `we-*` tags for UI definition [1][4].\n*   **Odoo 19:** Uses JavaScript OWL components and builder plugins for registration and logic, with XML used for rendering the component templates [2].",
+      "tools": [
+        "search_docs"
+      ],
+      "first_tool_ok": false,
+      "tool_called": false,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 4,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.62,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the sources",
+        "correctness": 5,
+        "correctness_reason": "All key points of the reference answer are correctly presented",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-08",
+      "error": null,
+      "answer": "In Odoo 19, a specific security pitfall regarding **building domains** is documented to prevent user input injection and side effects [1].\n\nThe documentation states that while domains are lists and serializable, manipulating these lists directly can introduce subtle issues where a user could inject a malicious domain if the input is not normalized [1]. Specifically, the documentation warns that directly appending a security domain to a user-provided domain (using `+=`) can have side effects if the input is a function argument and allows users to pass operators like `['|', ('id', '>', 0)]` to bypass restrictions [1].\n\nTo handle this safely, Odoo 19 recommends using the `Domain` class to manipulate domains rather than raw lists [1]. The recommended approach is to combine domains using the `&=` operator, as shown in the following code example [1]:\n\n```python\n    # bad\n    # the user can just pass ['|', ('id', '>', 0)] to access all\n    domain = ...  # passed by the user\n    security_domain = [('user_id', '=', self.env.uid)]\n    domain += security_domain  # can have a side-effect if this is a function argument\n    self.search(domain)\n\n    # better\n    domain = Domain(...)\n    domain &= Domain('user_id', '=', self.env.uid)\n    self.search(domain)\n```\n\nAdditionally, the `Domain` class in Odoo 19 supports logical operators (`&` for AND, `|` for OR, `~` for NOT) and constants (`Domain.TRUE`, `Domain.FALSE`) to facilitate safe domain construction [8].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": false,
+      "tool_called": false,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.56,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by source [1] and accurately reflect the documented pitfall.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly identifies the new security pitfall (direct manipulation of domain lists causing injection) and the recommended use of the Domain class, matching the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-09",
+      "error": null,
+      "answer": "Yes, you can use relative dates like `'today'` and `'now'` in search domains. This feature applies to **Odoo 19.0**.\n\n**Details:**\n*   **Supported Values:** In the context of search domains for `date` and `datetime` fields, the value can be a moment relative to *now* in the user's timezone [1].\n*   **Syntax:** It uses a space-separated string of terms. The first term is optional and can be `\"today\"` (at midnight) or `\"now\"` [1].\n*   **Version:** Support for dynamic dates in domains was added in **Odoo 19.0** [3].\n\n**Example:**\n```python\nDomain('some_date', '<', 'now')  # now\nDomain('some_date', '<', 'today')  # today at midnight\n```\n[1]",
+      "tools": [
+        "search_docs",
+        "search_docs"
+      ],
+      "first_tool_ok": false,
+      "tool_called": false,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.63,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements made are supported by the cited sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly states that relative dates are supported in search domains starting with Odoo 19, matching the key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "C-10",
+      "error": null,
+      "answer": "En Odoo 18 et Odoo 19, l'élément `control` permet de personnaliser les actions de création (et de suppression en v19) dans les vues de liste. Voici les détails pour chaque version :\n\n### **Odoo 18.0**\n\nL'élément `control` définit une ligne de contrôle qui accepte des boutons de création. Chaque bouton est défini via l'élément `create` [1].\n\n**Syntaxe de base :**\n```xml\n<list>\n   <control>\n       <create string=\"LABEL\"/>\n       <BUTTONS/>\n   </control>\n   ...\n</list>\n```\nL'élément `control` n'accepte aucun attribut [1].\n\n**Attributs de l'élément `create` :**\n*   `string` (obligatoire) : Le texte du bouton [1].\n*   `context` (facultatif) : Le contexte fusionné dans le contexte de la vue lors de l'appel du bouton, sous forme d'expression Python évaluée en dictionnaire (par défaut `{}`) [1].\n\n**Exemple de rendu :**\n```xml\n<list>\n    <field name=\"name\"/>\n    <field name=\"amount\"/>\n    <field name=\"currency\"/>\n    <field name=\"tax_id\"/>\n    <control>\n        <create string=\"Add a item\"/>\n        <create string=\"Add a section\" context=\"{'default_type': 'section'}\"/>\n        <create string=\"Add a note\" context=\"{'default_type': 'note'}\"/>\n    </control>\n</list>\n```\n\n**Note importante :** L'utilisation de l'élément `control` n'a de sens que si la vue de liste est à l'intérieur d'un champ `One2many` ou `Many2many`. Si un élément `create` est défini, il remplace le bouton \"Ajouter une ligne\" par défaut [1].\n\n### **Odoo 19.0**\n\nL'élément `control` permet de personnaliser les actions de création et de suppression. Il permet d'ajouter des boutons de création spéciaux avec des contextes spécifiques, d'utiliser des boutons de vue standard comme actions de création, et de rendre les actions de création et de suppression disponibles uniquement sous certaines conditions [6].\n\n**Syntaxe de base :**\n```xml\n<list>\n   <control>\n       <create string=\"LABEL\"/>\n       <BUTTONS/>\n       <delete invisible=\"parent.is_sent\">\n   </control>\n   ...\n</list>\n```\nL'élément `control` n'accepte aucun attribut [6].\n\n**Enfants acceptés par `control` :**\n1.  **`create`** : Les éléments `create` remplacent le bouton \"Ajouter une ligne\" par défaut [6].\n    *   `string` (obligatoire) : Le texte du bouton [6].\n    *   `context` (facultatif) : Le contexte fusionné dans le contexte de la vue, sous forme d'expression Python (par défaut `{}`) [6].\n    *   `invisible` (facultatif) : Détermine si l'élément est visible (`False`) ou masqué (`True`), sous forme d'expression Python évaluée en booléen. Le parent et le contexte peuvent être utilisés dans l'expression (par défaut `False`) [6].\n2.  **`button`** : Fonctionne comme les boutons de vue réguliers [6].\n3.  **`delete`** : Permet de masquer conditionnellement l'icône de suppression, ligne par ligne. Il ne peut y avoir qu'un seul enfant de ce type [6].\n    *   `invisible` : Même que pour `create`, mais en plus, l'enregistrement lui-même peut être utilisé dans l'expression [6].\n\n**Exemple de rendu :**\n```xml\n<list>\n    <field name=\"name\"/>\n    <field name=\"amount\"/>\n    <field name=\"currency\"/>\n    <field name=\"tax_id\"/>\n    <control>\n        <create string=\"Add an item\"/>\n        <create string=\"Add a section\" context=\"{'default_type': 'section'}\"/>\n        <create string=\"Add a note\" context=\"{'default_type': 'note'}\"/>\n    </control>\n</list>\n```\n\n**Note importante :** L'élément `control` n'est pris en charge que dans les vues de liste à l'intérieur de champs `One2many` ou `Many2many` [6].",
+      "tools": [
+        "search_docs",
+        "search_docs",
+        "compare_versions"
+      ],
+      "first_tool_ok": false,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 5.75,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the cited sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer accurately reflects all key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-01",
+      "error": null,
+      "answer": "No, it is **not safe** to build a SQL query with string formatting (such as Python string concatenation `+` or interpolation `%`) in Odoo 19. This practice introduces SQL injection vulnerabilities [1].\n\nAccording to the Odoo 19 documentation:\n*   You must **never** use Python string concatenation (`+`) or string parameter interpolation (`%`) to pass variables to a SQL query string [1].\n*   It is the job of the database abstraction layer (psycopg2) to decide how to format query parameters, not the developer [1].\n*   Executing raw SQL bypasses the ORM and, consequently, Odoo security rules, so queries must be sanitized when using user input [3][6].\n\n**Recommended Approach:**\nThe best way to ensure safety is to use the `odoo.tools.SQL` wrapper object to build queries using templates, which handles the formatting of inputs [1][3][6].\n\n**Example from Odoo 19 documentation:**\n\n```python\n# the following is very bad:\n#   - it's a SQL injection vulnerability\n#   - it's unreadable\n#   - it's not your job to format the list of ids\nself.env.cr.execute('SELECT distinct child_id FROM account_account_consol_rel ' +\n           'WHERE parent_id IN ('+','.join(map(str, ids))+')')\n\n# better\nself.env.cr.execute('SELECT DISTINCT child_id '\n           'FROM account_account_consol_rel '\n           'WHERE parent_id IN %s',\n           (tuple(ids),))\n\n# more readable\nself.env.cr.execute(SQL(\"\"\"\n    SELECT DISTINCT child_id\n    FROM account_account_consol_rel\n    WHERE parent_id IN %s\n\"\"\", tuple(ids)))\n```\n[1]\n\nAdditionally, before executing any raw SQL query, you must flush the data needed for that query to ensure the database contains the relevant up-to-date data [3][6].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 3,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.98,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the cited sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly conveys that string formatting is unsafe, must not use + or %, parameters should be passed via psycopg2, raw SQL bypasses ORM security, and recommends using odoo.tools.SQL.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-02",
+      "error": null,
+      "answer": "En Odoo 18, ce comportement est dû aux mécanismes de protection des champs lors de l'exécution de la méthode `inverse`. Voici l'explication détaillée basée sur la documentation :\n\n**1. Protection des champs pendant le calcul inverse**\nLorsque la méthode `inverse` est appelée (ce qui se produit lors de l'enregistrement de l'enregistrement), **tous** les champs qui utilisent cette même méthode `inverse` sont protégés [1][6]. Cela signifie qu'ils ne peuvent pas être calculés, même si leur valeur n'est pas présente dans le cache [1][6].\n\n**2. Retour de la valeur par défaut `False`**\nSi vous accédez à l'un de ces champs protégés (autres que celui qui a déclenché la méthode inverse) et que sa valeur n'est pas dans le cache, l'ORM retourne simplement une valeur par défaut de `False` [1][6].\n\n**3. Risque de comportement cassé**\nLa documentation met en garde contre le fait de partager la même méthode `inverse` pour plusieurs champs, car les valeurs de ces champs inverseurs (autres que celui qui a déclenché la méthode) peuvent ne pas donner leur valeur correcte [1][6]. Cela risque de casser le comportement attendu de la méthode inverse [1][6].\n\n**Recommandation :**\nBien qu'il soit possible d'utiliser la même méthode `compute` pour plusieurs champs, il n'est **pas recommandé** de faire de même pour la méthode `inverse` [1][6]. Il est préférable de définir des méthodes `inverse` distinctes pour chaque champ si nécessaire pour éviter ces conflits de protection et de valeurs `False` incorrectes.\n\nCes informations s'appliquent à **Odoo 18.0** [1][6].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.23,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the cited sources.",
+        "correctness": 5,
+        "correctness_reason": "It accurately captures the key points of the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-03",
+      "error": null,
+      "answer": "In Odoo 18, the warning `The models ['estate.property'] have no access rules...` appears because Odoo determines that no users can access the data if access rights are not defined [6]. To fix this, you must create access rights for the model [6].\n\nHere is how to resolve it:\n\n1.  **Create the CSV File**: Create a file named `ir.model.access.csv` in your module's data folder [1][6].\n2.  **Define Access Rights**: Add a line to the CSV file defining the permissions. Each access right is associated with a model, a group, and specific permissions (read, write, create, and unlink) [6].\n    *   **`id`**: An external identifier (e.g., `access_test_model`).\n    *   **`name`**: The name of the `ir.model.access` record.\n    *   **`model_id/id`**: The model identifier. Use the format `model_<model_name>`, where `<model_name>` is the model's `_name` with `.` replaced by `_` [6].\n    *   **`group_id/id`**: The group identifier (e.g., `base.group_user`) [6].\n    *   **`perm_read`, `perm_write`, `perm_create`, `perm_unlink`**: Set to `1` for allowed and `0` for denied [6].\n\n    Example CSV content:\n    ```text\n    id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink\n    access_test_model,access_test_model,model_test_model,base.group_user,1,0,0,0\n    ```\n    [6]\n\n    *Note: In the exercise context, you should give read, write, create, and unlink permissions to the group `base.group_user`* [1].\n\n3.  **Update Manifest**: Define the new CSV file in your module's `__manifest__.py` file [1].\n4.  **Restart Server**: Restart the Odoo server [1]. The warning message should disappear [1][6].\n\n**Important Distinction:**\nDo not confuse **Access Rights** (`ir.model.access`) with **Record Rules** (`ir.rule`).\n*   **Access Rights** define *which* users (groups) can perform *which* operations (CRUD) on a model [6][9].\n*   **Record Rules** define *which specific records* a user can access, using domain conditions [7][8].\n\nWhile the specific warning \"no access rules\" refers to missing **Access Rights** (ACLs) [6], ensure you also implement **Record Rules** if you need to restrict visibility to specific records (e.g., an agent seeing only their own properties) [8][10]. Record rules are \"default-allow\" if no rule applies, so if access rights are too permissive and no record rules are defined, users may see records they shouldn't [7][10].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.38,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by the provided sources, with no unsupported claims.",
+        "correctness": 5,
+        "correctness_reason": "The answer fully covers the key points of the reference answer and includes correct additional context.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-04",
+      "error": null,
+      "answer": "Based on the provided Odoo 18.0 documentation, you must exercise extreme caution when using `sudo()` to bypass security. Here are the specific risks and necessary safeguards:\n\n**1. Extreme Care and Justification**\nYou should generally avoid using `sudo()` and only use it with \"extreme care\" after verifying that the current user and the specific operation are legitimately allowed to bypass normal access rights validation [1][6].\n\n**2. Explicit Security Checks are Mandatory**\nBecause `sudo()` ignores access rights and record rules, you must perform **explicit security checks** before executing the operation [5][7]. The documentation warns that \"just because you're already in Python code does not mean any access right or rule has or will be checked\" [5][7]. If you do not explicitly check permissions, non-privileged users might trigger operations they should not have access to, especially if code changes in the future or side-effects are added [5][7]. You can perform these checks by:\n*   Checking who the current user is (`self.env.user`) and matching them against specific models or records [8].\n*   Checking if the current user belongs to specific groups using `self.env.user.has_group` [8].\n*   Calling `check_access(operations)` on a recordset to verify the user is allowed to perform the operation on every record in the set [8].\n\n**3. Input Validation**\nOperations performed in sudo mode should rely on user input as little as possible and must validate that input to the maximum extent possible [1][6]. This is critical because `sudo()` bypasses the ORM's standard security layers, making the code more vulnerable to unsafe data if not properly handled [1][6].\n\n**4. Public Method Risks**\nBe aware that any public method can be executed via an RPC call with untrusted parameters [9]. Since ACLs (Access Control Lists) are only verified during CRUD operations, if you use `sudo()` inside a public method, the record and parameters cannot be trusted [9]. You must ensure that the method performs its own logic to verify the user's permissions before applying `sudo()` [9].\n\n**5. Hard-coded Checks May Still Apply**\nWhile `sudo()` ignores standard access rights and record rules, hard-coded group and user checks within the code may still apply [1][6].\n\n**Summary of Best Practices:**\n*   Use `sudo()` only when absolutely necessary [1][6].\n*   Always perform explicit security checks (e.g., `check_access`, `has_group`) before bypassing security [5][7][8].\n*   Validate all user input strictly [1][6].\n*   Do not assume that being in Python code implies security checks are being performed [5][7].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 1,
+      "citations": 6,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.14,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the sources.",
+        "correctness": 5,
+        "correctness_reason": "All key points of the reference answer are included, with no errors.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-05",
+      "error": null,
+      "answer": "Pour éviter les failles XSS (Cross-Site Scripting) lors de l'affichage de contenu HTML dans Odoo 19, il est impératif de distinguer clairement entre la structure (le code HTML) et les données (le texte utilisateur), et d'appliquer l'échappement (escaping) systématiquement. Voici les principales méthodes recommandées par la documentation :\n\n### 1. Éviter l'utilisation de `t-raw` avec des données non échappées\nL'utilisation de la directive `t-raw` dans les templates QWeb est une source fréquente de vulnérabilités XSS si elle est utilisée pour afficher du contenu riche qui contient des données utilisateur non échappées [1]. La documentation met en garde : `t-raw` **ne doit jamais** être utilisé sur des données qui pourraient contenir du contenu utilisateur non échappé [5].\n\n*   **Pratique incorrecte :** Injecter directement une variable contenant du HTML brut et des données utilisateur via `t-raw` [1].\n*   **Bonne pratique :** Séparer la structure et le contenu. Utilisez `t-esc` pour les données texte et structurez le HTML via les balises QWeb et le CSS, plutôt que de le générer dynamiquement avec des chaînes de caractères concaténées [1].\n\n### 2. Utiliser `Markup` en Python pour créer du contenu sûr\nLe type `Markup` (de la bibliothèque `markupsafe`) est l'outil principal pour générer du HTML sûr en Python. Il surcharge les opérations de chaînes pour **échapper automatiquement les paramètres** [2].\n\n*   **Échappement automatique :** Lorsque vous utilisez `Markup` avec une chaîne littérale et que vous y \"insérez\" du contenu utilisateur, ce dernier est automatiquement échappé [7].\n    ```python\n    >>> Markup('<em>Hello</em> ') + '<foo>'\n    Markup('<em>Hello</em> &lt;foo&gt;')\n    >>> Markup('<em>Hello</em> %s') % '<foo>'\n    Markup('<em>Hello</em> &lt;foo&gt;')\n    ```\n    [2][7]\n\n*   **Séparation Structure/Contenu :** Il est crucial de séparer les balises HTML (structure) du texte (contenu) [2].\n    ```python\n    def get_name(self, to_html=False):\n        if to_html:\n            # Le nom utilisateur (self.name) sera automatiquement échappé\n            return Markup(\"<strong>%s</strong>\") % self.name\n        else:\n            return self.name\n    ```\n    [2][7]\n\n*   **Attention aux erreurs courantes :**\n    *   N'utilisez pas les f-strings avec `Markup` car l'interpolation se fait avant l'échappement. Utilisez `.format()` à la place.\n        ```python\n        # Mauvais : bar n'est pas échappé\n        Markup(f\"<p>Foo {self.bar}</p>\")\n        \n        # Bon : bar est échappé s'il est du texte, conservé s'il est déjà Markup\n        Markup(\"<p>Foo {bar}</p>\").format(bar=self.bar)\n        ```\n        [6]\n    *   Si vous concaténez des chaînes normales avec du contenu utilisateur, vous devez utiliser explicitement `escape()` ou `html_escape()`.\n        ```python\n        # Mauvais : message est du texte brut, Markup n'a rien fait\n        message = \"Click %s\" % link \n        \n        # Bon : on échappe la structure et on combine avec le Markup sûr\n        message = escape(\"Click %s\") % link\n        ```\n        [6]\n\n### 3. Comprendre la différence entre Échappement (Escaping) et Sanitisation (Sanitizing)\n*   **L'échappement est obligatoire :** Il convertit le TEXTE en CODE. C'est **toujours** requis (100% mandatory) lorsque vous mélangez des données et du code, même si les données semblent sûres. Cela évite de casser la mise en page et prévient les XSS [3].\n*   **La sanitisation est insuffisante si l'échappement est manquant :** La sanitisation convertit le CODE en CODE PLUS SÛR, mais ne fonctionne pas sur le TEXTE. Si les données utilisateur n'ont pas été échappées avant d'être insérées dans du code, la sanitisation ne fonctionnera pas comme attendu [3].\n    ```python\n    from odoo.tools import html_escape, html_sanitize\n    data = \"<R&D>\" # TEXTE utilisateur\n    \n    # Échappement : Transforme le texte en code sûr\n    code = html_escape(data) \n    # Résultat : Markup('&lt;R&amp;D&gt;')\n    \n    # On peut maintenant mélanger ce code avec d'autres éléments HTML\n    self.website_description = Markup(\"<strong>%s</strong>\") % code\n    ```\n    [3]\n\n### 4. Gestion des champs HTML et des templates QWeb\n*   **Champs HTML :** Les champs de type HTML dans Odoo sont déjà marqués comme \"sûrs\" et ne seront pas ré-échappés par défaut lors de l'injection dans les templates QWeb [8].\n*   **APIs sûres :** Les fonctions `html_escape`, `markupsafe.escape`, `html_sanitize` et `markupsafe.Markup` produisent un contenu sûr qui ne sera pas ré-échappé par défaut dans les templates [8].\n*   **Double échappement :** Si vous avez un contenu déjà marqué comme sûr (par exemple un champ HTML) mais que vous devez l'afficher comme du texte brut (par exemple pour imprimer le code HTML), vous pouvez retirer le drapeau de sécurité en le convertissant en simple chaîne de caractères (`str(content)` en Python ou `String(content)` en JavaScript) [9].\n\n### Résumé des bonnes pratiques\n1.  **Toujours échapper les données utilisateur** avant de les insérer dans du code HTML [3].\n2.  **Utiliser `Markup`** pour construire des fragments HTML dynamiques en Python, car il gère l'échappement automatique des paramètres texte [2][7].\n3.  **Éviter `t-raw`** dans les templates QWeb si le contenu provient de l'utilisateur ou si vous ne contrôlez pas parfaitement l'intégrité des données [1][5].\n4.  **Séparer structure et contenu** dans vos templates et votre code Python [1][2].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 8,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 6.71,
+      "judge": {
+        "faithfulness": 4,
+        "faithfulness_reason": "One minor detail (warning about f‑strings with Markup) is not directly supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer covers all key points of the reference answer accurately.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-06",
+      "error": null,
+      "answer": "In Odoo 18, adding a global record rule restricts access more than expected because global rules **intersect** with each other. This means that if two global rules apply to a model, **both** must be satisfied for access to be granted [1][6]. Consequently, adding a new global rule always restricts access further rather than expanding it [1][6].\n\nThis behavior creates a significant risk: it is possible to create **non-overlapping rulesets** where no record satisfies all the global rules simultaneously, which results in **removing all access** to the data [1][6]. In contrast, group rules *unify* (meaning either rule can be satisfied to grant access), but global rules do not behave this way [1][6].\n\nAdditionally, if a model and operation have no rules defined, the operation is allowed by default (*default-allow*); however, once global rules are introduced, they strictly filter the data based on the intersecting conditions [8]. It is also noted that multi-company rules are usually global to prevent other rules from bypassing them, which reinforces the restrictive nature of global rules in certain configurations [3][10].\n\n**Source Version:** Odoo 18.0 [1][3][6][8][10]",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 5,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.98,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the provided sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer fully covers the key points of the reference answer and accurately describes global rule intersection, group rule unification, and the restrictive effect of adding global rules.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-07",
+      "error": null,
+      "answer": "Based on the provided Odoo 19 documentation, the common mistakes or pitfalls when assigning and handling values for Date and Datetime fields include:\n\n1.  **Using Invalid Value Types:**\n    When assigning a value, you must use one of the following valid options:\n    *   A `date` or `datetime` object.\n    *   A string in the proper server format (`YYYY-MM-DD` for Date fields, `YYYY-MM-DD HH:MM:SS` for Datetime fields).\n    *   `False` or `None`.\n    Using any other type or format is invalid [1][8].\n\n2.  **Comparing Strings Instead of Objects:**\n    A heavily discouraged practice is comparing strings that represent dates and datetimes. While technically possible, this can lead to unexpected results because a datetime string will always be greater than a date string [1][8].\n    *   **Best Practice:** Date fields can **only** be compared to date objects, and Datetime fields can **only** be compared to datetime objects [1][8].\n\n3.  **Attempting Dynamic Defaults in XML Data Files:**\n    If you set default values using `ir.default` records in XML data modules, these defaults are static. For example, it is **not possible** to set a dynamic default value such as \"today\" for a date field using this method [5]. To achieve dynamic defaults like \"today\" or \"in 3 months,\" you must use a function in the Python field definition (e.g., `default=fields.Datetime.now` or a custom lambda) [2][4][10].\n\n4.  **Misinterpreting `self` in Computed Fields:**\n    When computing date fields, developers must remember that `self` is a recordset (a collection of records), not a single record. You must iterate over `self` to assign values to each record individually (e.g., `record.date_field = ...`) [7].\n\n5.  **Ignoring `create_date` Availability:**\n    When calculating dates based on `create_date` (such as calculating a deadline), you must include a fallback because `create_date` is only filled in when the record is created, which can cause the code to crash at the time of creation if not handled [6].\n\n**Reference for Conversion:**\nIf you need to parse dates from external sources or context variables, you should use the helper methods `fields.Date.to_date()` or `fields.Datetime.to_datetime()` to ensure the value is converted to the correct Python object type [1][8].",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 8,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 4.39,
+      "judge": {
+        "faithfulness": 2,
+        "faithfulness_reason": "Many statements are not supported by the reference answer.",
+        "correctness": 5,
+        "correctness_reason": "All key points of the reference answer are present and correct, with no errors in those points.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-08",
+      "error": null,
+      "answer": "**Non, il ne faut pas ajouter des index partout.**\n\nSelon la documentation officielle d'Odoo 19, bien que les index de base de données puissent aider à accélérer les opérations de recherche [1][6], il est explicitement averti de ne pas indexer chaque champ [1][6].\n\nLes raisons sont les suivantes :\n*   Les index consomment de l'espace disque [1][6].\n*   Ils ont un impact négatif sur les performances lors de l'exécution des requêtes `INSERT`, `UPDATE` et `DELETE` [1][6].\n\nL'approche recommandée est donc d'ajouter des index uniquement sur les champs spécifiques qui sont réellement utilisés dans les filtres de recherche ou les tris, plutôt que de les appliquer systématiquement à tous les champs [1][6].\n\n*Cette réponse s'applique à Odoo 19.0.*",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 2,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 3.19,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are directly supported by sources [1] and [6].",
+        "correctness": 5,
+        "correctness_reason": "The answer correctly conveys that indexes speed searches but should not be added to every field, and explains the reasons and recommended approach.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-09",
+      "error": null,
+      "answer": "Based on the provided documentation for **Odoo 19.0**, here are the most likely reasons why your patch on a JavaScript class method is having no effect, along with the correct solutions.\n\n### 1. You are patching the Class instead of the Prototype\nJavaScript classes use prototypal inheritance. To patch a standard instance method (a \"class method\"), you must patch the `prototype`, not the class itself. Patching the class directly will only affect static properties.\n\n**Incorrect:**\n```javascript\n// This patches static properties, not instance methods\npatch(MyClass, {\n  myPrototypeFn() {...},\n});\n```\n\n**Correct:**\n```javascript\n// This is the usual case: patching a class method\npatch(MyClass.prototype, {\n  myPrototypeFn() {...},\n});\n```\n**Source:** [1][6][7]\n\n### 2. You are trying to patch the `constructor`\nJavaScript handles the `constructor` in a native way that prevents it from being patched directly. If you are trying to modify initialization logic inside `constructor`, your patch will fail or have no effect.\n\n**Workaround:**\nInstead of patching the constructor, call a separate method (e.g., `setup`) inside the original constructor and patch that method instead.\n\n**Example:**\n```javascript\nclass MyClass {\n  constructor() {\n    this.setup();\n  }\n  setup() {\n    this.number = 1;\n  }\n}\n\n// Patch the setup method, not the constructor\npatch(MyClass.prototype, {\n  setup() {\n    super.setup(...arguments);\n    this.doubleNumber = this.number * 2;\n  },\n});\n```\n**Warning:** It is impossible to patch directly the `constructor` of a class.\n**Source:** [1][6]\n\n### 3. You are using `super` incorrectly (Syntax Error)\nIf you are trying to call the original method using `super`, ensure you are using it within a method definition, not a standalone function or arrow function. Using `super` in these contexts throws a `SyntaxError`, which might silently fail depending on how your module is loaded or caught.\n\n**Invalid Constructs:**\n```javascript\nconst obj = {\n  a: function () {\n    // Throws: \"Uncaught SyntaxError: 'super' keyword unexpected here\"\n    super.a();\n  },\n  b: () => {\n    // Throws: \"Uncaught SyntaxError: 'super' keyword unexpected here\"\n    super.b();\n  },\n};\n```\n\n**Correct Usage:**\n```javascript\npatch(object, {\n  fn() {\n    // super is valid here because fn is a method\n    super.fn(...arguments);\n    // do other things\n  },\n});\n```\n**Source:** [2][8]\n\n### 4. Timing Issues (Patching after instantiation)\nPatching modifies all instances of the class, even if they have already been created. However, patching a class *after* it has been instantiated can result in difficult-to-debug issues.\n\n**Best Practice:**\nApply patches as soon as possible, at the **top-level** of your module, to ensure the prototype is modified before instances are created.\n**Source:** [7]\n\n### 5. Applying the same patch object multiple times\nIf you are reusing the same patch object (extension) to patch multiple targets, it will fail or behave unexpectedly because the `super` keyword binding is specific to a single patch application.\n\n**Solution:**\nUse a factory function that returns a new object each time.\n\n**Incorrect:**\n```javascript\nconst ext = { method() { super.method(); } };\npatch(obj1, ext);\npatch(obj2, ext); // Will not work correctly\n```\n\n**Correct:**\n```javascript\nfunction createExtensionObj() {\n  return {\n    method() {\n      super.method();\n    },\n  };\n}\npatch(obj1, createExtensionObj());\npatch(obj2, createExtensionObj());\n```\n**Source:** [3][10]\n\n### Summary Checklist for Odoo 19\n1.  Are you patching `MyClass.prototype`? [1][6][7]\n2.  Are you avoiding patching the `constructor`? [1][6]\n3.  Are you using `super` only inside method definitions? [2][8]\n4.  Is your patch applied at the top level of your module? [7]\n5.  Are you creating a new patch object for each target if applying to multiple objects? [3][10]",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 7,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 5.28,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements are supported by the cited sources.",
+        "correctness": 5,
+        "correctness_reason": "The answer includes the key point about patching the prototype and correctly explains related issues without errors.",
+        "model": "openai/gpt-oss-20b"
+      }
+    },
+    {
+      "id": "D-10",
+      "error": null,
+      "answer": "For an Odoo 18 on-premise database, you can manually reset and re-encrypt the master password by following these steps [1][8].\n\n**1. Modify the configuration file**\nThe master password is located in the Odoo configuration file (`odoo.conf` or the hidden file `odoorc`) [1][8]. You need to change the current encrypted password to a temporary plain-text password [6].\n\n*   **Command-line interface (Linux/Unix):**\n    Connect to the server via SSH and edit the file using the command:\n    `sudo nano /etc/odoo.conf`\n    Locate the line starting with `admin_passwd` and replace the encrypted value (e.g., `$pbkdf2-sha...`) with your temporary password [6].\n    The modified line should look like this:\n    `admin_passwd = newpassword1234` [6][7]\n\n*   **Graphical user interface (Windows):**\n    Locate the configuration file and open it using a text editor [6]. Modify the `admin_passwd` line in the same manner, ensuring you change all characters after the `=` sign [6].\n    The modified line should look like this:\n    `admin_passwd = newpassword1234` [6][7]\n\n**Important:** You must change the password to a specific temporary value rather than removing the line or adding a semicolon `;` at the beginning, as this ensures the database remains secure during the reset process [2][7].\n\n**2. Restart the Odoo server**\nAfter saving the configuration file, a restart of the Odoo server is required [10].\n\n*   **Command-line interface:**\n    Type the following command, adjusting the version number if necessary:\n    `sudo service odoo15 restart` [10]\n\n*   **Graphical user interface (Windows):**\n    Open the \"Services\" application, locate the Odoo service, right-click it, and select \"Restart\" [10].\n\n**3. Re-encrypt the password via the web interface**\nOnce the server is restarted, navigate to the database manager in your browser:\n`/web/database/manager` or `http://server_ip:port/web/database/manager` [9].\n\n1.  Click **Set Master Password**.\n2.  Enter your temporary password (e.g., `newpassword1234`) into the **Master Password** field.\n3.  Enter your desired **New Master Password**.\n4.  Click **Continue** [9].\n\nThis action hashes (encrypts) the new password, and the configuration file will now contain the hashed version of your new password [9].\n\n*Note: This process applies to Odoo 18.0 on-premise deployments [1][8].*",
+      "tools": [
+        "find_troubleshooting",
+        "search_docs"
+      ],
+      "first_tool_ok": true,
+      "tool_called": true,
+      "tool_errors": 0,
+      "failed_runs": 0,
+      "citations": 7,
+      "invalid_citations": 0,
+      "cites_reference": true,
+      "attempts": 1,
+      "seconds": 5.25,
+      "judge": {
+        "faithfulness": 5,
+        "faithfulness_reason": "All statements made by the assistant are supported by the provided sources.",
+        "correctness": 4,
+        "correctness_reason": "The assistant omitted the recommendation to disable the database manager (list_db = False) in production, a key point from the reference answer.",
+        "model": "openai/gpt-oss-20b"
+      }
+    }
+  ]
+}
