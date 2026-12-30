@@ -39,8 +39,8 @@ RRF_K = 60        # constante de la fusion RRF (valeur standard)
 
 # --- Génération des réponses --------------------------------------------------
 # Le fournisseur et le modèle se changent dans le fichier .env, sans toucher au code.
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "anthropic")
-LLM_MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
+LLM_MODEL = os.getenv("LLM_MODEL", "qwen/qwen3.8-27b")
 LLM_MAX_TOKENS = 4000  # longueur maximale d'une réponse, pour borner le coût
 
 # --- Agent --------------------------------------------------------------------
